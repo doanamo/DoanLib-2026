@@ -31,7 +31,7 @@ DnStrView DnStrView_FromCStrLength(const char* string, u64 length) {
 
 bool DnStrView_IsEmpty(DnStrView view) {
   DN_ASSERT(DnStrView_IsValid(view));
-  return view.data == nullptr || view.length == 0;
+  return view.length == 0;
 }
 
 bool DnStrView_IsValid(DnStrView view) {
@@ -39,7 +39,7 @@ bool DnStrView_IsValid(DnStrView view) {
   return view.data || view.length == 0;
 }
 
-const char* DnStrView_ToCStr(const DnMemAllocator* allocator, DnStrView view) {
+char* DnStrView_ToCStr(const DnMemAllocator* allocator, DnStrView view) {
   DN_ASSERT(allocator != nullptr);
   DN_ASSERT(DnStrView_IsValid(view));
 

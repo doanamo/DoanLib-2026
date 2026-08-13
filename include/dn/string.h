@@ -48,13 +48,13 @@ bool DnStrView_IsValid(DnStrView view);
 // Converts string view to a null-terminated C string. This will always allocate
 // memory for returned result, so it must be freed by the caller, even if the
 // string view is empty or already null terminated. This is done to avoid
-// ambiguitiy regarding onwnership of the returned memory. Use temporary
+// ambiguity regarding ownership of the returned memory. Use temporary
 // allocator when possible to make temporary conversions to C string fast.
-const char* DnStrView_ToCStr(const DnMemAllocator* allocator, DnStrView view);
+char* DnStrView_ToCStr(const DnMemAllocator* allocator, DnStrView view);
 
 // == STRING VIEW CONSTANTS ================================================= //
 
-// Emptry string view.
+// Empty string view.
 extern const DnStrView DnStrView_Empty;
 
 // String view consisting of letters (upper and lower case).
@@ -72,7 +72,7 @@ extern const DnStrView DnStrView_AlphaNumeric;
 // String view consisting of upper case letters.
 extern const DnStrView DnStrView_UpperCase;
 
-// String view consistring of lower case letters.
+// String view consisting of lower case letters.
 extern const DnStrView DnStrView_LowerCase;
 
 // == STRING VIEW FUNCTIONS ================================================= //
