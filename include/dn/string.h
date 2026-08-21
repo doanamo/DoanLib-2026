@@ -142,7 +142,7 @@ DnStrView DnStr_AsView(const DnStr* string);
 // allocate since string buffer is internally always null-terminated.
 const char* DnStr_AsCStr(const DnStr* string);
 
-// == STRING FUNCTIONS ====================================================== //
+// == STRING METHODS ======================================================== //
 
 // Ensures string capacity for specified length.
 void DnStr_Reserve(const DnMemAllocator* allocator, DnStr* string, u64 length);
