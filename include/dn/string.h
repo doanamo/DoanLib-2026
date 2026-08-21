@@ -75,13 +75,13 @@ extern const DnStrView DnStrView_UpperCase;
 // String view consisting of lower case letters.
 extern const DnStrView DnStrView_LowerCase;
 
-// == STRING VIEW FUNCTIONS ================================================= //
+// == STRING VIEW METHODS =================================================== //
 
 // Returns substring of a string view.
 DnStrView DnStrView_SubStr(DnStrView view, DnRange range);
 
 // Compares two string views.
-bool DnStrView_Compare(DnStrView first, DnStrView second);
+bool DnStrView_Compare(DnStrView view, DnStrView other);
 
 // Finds the first occurrence in a string view. Returns positive integer for
 // position if found, zero if not found.

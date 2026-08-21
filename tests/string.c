@@ -44,6 +44,16 @@ void DnTest_StringViewCreate() {
   DN_MEM_FREE(DnMem_DefaultAllocator(), string);
 }
 
+void DnTest_StringViewMethods() {
+  DnStrView view = DN_STR_VIEW_LITERAL("Hello");
+
+  DN_ASSERT(DnStrView_Compare(view, DN_STR_VIEW_LITERAL("Hello")));
+  DN_ASSERT(DnStrView_Compare(DnStrView_SubStr(view, DN_RANGE(1, 4)), DN_STR_VIEW_LITERAL("Hell")));
+  DN_ASSERT(DnStrView_Find(view, DN_STR_VIEW_LITERAL("l")) == 3);
+  DN_ASSERT(DnStrView_FindReverse(view, DN_STR_VIEW_LITERAL("l")) == 4);
+
+}
+
 void DnTest_String() {
   if (!DnCmdLine_HasArgument(DnCmdLine_GetMain(), DN_STR_VIEW_LITERAL("-string"))) {
     return;
@@ -51,4 +61,5 @@ void DnTest_String() {
 
   DnTest_StringCreate();
   DnTest_StringViewCreate();
+  DnTest_StringViewMethods();
 }

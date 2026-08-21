@@ -64,11 +64,11 @@ DnStrView DnStrView_SubStr(DnStrView view, DnRange range) {
   };
 }
 
-bool DnStrView_Compare(DnStrView first, DnStrView second) {
-  DN_ASSERT(DnStrView_IsValid(first));
-  DN_ASSERT(DnStrView_IsValid(second));
+bool DnStrView_Compare(DnStrView view, DnStrView other) {
+  DN_ASSERT(DnStrView_IsValid(view));
+  DN_ASSERT(DnStrView_IsValid(other));
 
-  return memcmp(first.data, second.data, second.length) == 0;
+  return memcmp(view.data, other.data, other.length) == 0;
 }
 
 i64 DnStrView_Find(DnStrView view, DnStrView occurrence) {
