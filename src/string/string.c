@@ -215,6 +215,7 @@ void DnStr_Map(DnStr* string, DnRange range, DnStrView from, DnStrView to) {
     for (i64 c = 0; c < (i64)from.length; ++c) {
       if (*character == from.data[c]) {
         *character = to.data[c];
+        break;
       }
     }
   }
