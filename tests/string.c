@@ -9,7 +9,7 @@ void DnTest_StringViewCreate() {
   view = DnStrView_Empty;
   DN_ASSERT(DnStrView_IsEmpty(view));
 
-  view = DN_STR_VIEW_LITERAL("DnLib");
+  view = DN_STR_VIEW("DnLib");
   DN_ASSERT(!DnStrView_IsEmpty(view));
   DN_ASSERT(view.data != nullptr);
   DN_ASSERT(view.length == 5);
@@ -36,12 +36,12 @@ void DnTest_StringViewCreate() {
 }
 
 void DnTest_StringViewMethods() {
-  DnStrView view = DN_STR_VIEW_LITERAL("Hello");
+  DnStrView view = DN_STR_VIEW("Hello");
 
-  DN_ASSERT(DnStrView_Compare(view, DN_STR_VIEW_LITERAL("Hello")));
-  DN_ASSERT(DnStrView_Compare(DnStrView_SubStr(view, DN_RANGE(1, 4)), DN_STR_VIEW_LITERAL("Hell")));
-  DN_ASSERT(DnStrView_Find(view, DN_STR_VIEW_LITERAL("ll")) == 3);
-  DN_ASSERT(DnStrView_FindReverse(view, DN_STR_VIEW_LITERAL("lo")) == 4);
+  DN_ASSERT(DnStrView_Compare(view, DN_STR_VIEW("Hello")));
+  DN_ASSERT(DnStrView_Compare(DnStrView_SubStr(view, DN_RANGE(1, 4)), DN_STR_VIEW("Hell")));
+  DN_ASSERT(DnStrView_Find(view, DN_STR_VIEW("ll")) == 3);
+  DN_ASSERT(DnStrView_FindReverse(view, DN_STR_VIEW("lo")) == 4);
 }
 
 void DnTest_StringCreate() {
@@ -51,7 +51,7 @@ void DnTest_StringCreate() {
 
   DnStr_Destroy(DnMem_DefaultAllocator(), &empty);
 
-  DnStr string = DN_STR_LITERAL(DnMem_DefaultAllocator(), "DnLib");
+  DnStr string = DN_STR(DnMem_DefaultAllocator(), "DnLib");
   DN_ASSERT(!DnStr_IsEmpty(&string));
   DN_ASSERT(DnStr_IsValid(&string));
   DN_ASSERT(string.data != nullptr);
@@ -71,7 +71,7 @@ void DnTest_StringCreate() {
   DnStr_Destroy(DnMem_DefaultAllocator(), &string);
   DnStr_Destroy(DnMem_DefaultAllocator(), &clone);
 
-  string = DnStr_FromView(DnMem_DefaultAllocator(), DN_STR_VIEW_LITERAL("DnLibrary"));
+  string = DnStr_FromView(DnMem_DefaultAllocator(), DN_STR_VIEW("DnLibrary"));
   DN_ASSERT(!DnStr_IsEmpty(&string));
   DN_ASSERT(DnStr_IsValid(&string));
   DN_ASSERT(string.data != nullptr);
@@ -104,14 +104,14 @@ void DnTest_StringMethods() {
   DnStr_Reserve(DnMem_DefaultAllocator(), &string, 10);
   DN_ASSERT(string.capacity == 11);
 
-  DnStr_Append(DnMem_DefaultAllocator(), &string, DN_STR_VIEW_LITERAL("Hello "));
+  DnStr_Append(DnMem_DefaultAllocator(), &string, DN_STR_VIEW("Hello "));
   DN_ASSERT(!DnStr_IsEmpty(&string));
   DN_ASSERT(DnStr_IsValid(&string));
   DN_ASSERT(string.data != nullptr);
   DN_ASSERT(string.capacity == 11);
   DN_ASSERT(string.length == 6);
 
-  DnStr_Append(DnMem_DefaultAllocator(), &string, DN_STR_VIEW_LITERAL("world!"));
+  DnStr_Append(DnMem_DefaultAllocator(), &string, DN_STR_VIEW("world!"));
   DN_ASSERT(!DnStr_IsEmpty(&string));
   DN_ASSERT(DnStr_IsValid(&string));
   DN_ASSERT(string.data != nullptr);
@@ -120,8 +120,8 @@ void DnTest_StringMethods() {
 
   // TODO: Fix crashing DnStr_Concat() because of missing argument count.
 
-  DnStr_Map(&string, DN_RANGE_ALL, DN_STR_VIEW_LITERAL("Helowrd!"), DN_STR_VIEW_LITERAL("Fletohr?"));
-  DN_ASSERT(DnStrView_Compare(DnStr_AsView(&string), DN_STR_VIEW_LITERAL("Fleet other?")));
+  DnStr_Map(&string, DN_RANGE_ALL, DN_STR_VIEW("Helowrd!"), DN_STR_VIEW("Fletohr?"));
+  DN_ASSERT(DnStrView_Compare(DnStr_AsView(&string), DN_STR_VIEW("Fleet other?")));
   DN_ASSERT(!DnStr_IsEmpty(&string));
   DN_ASSERT(DnStr_IsValid(&string));
   DN_ASSERT(string.data != nullptr);
@@ -137,7 +137,7 @@ void DnTest_StringMethods() {
 }
 
 void DnTest_String() {
-  if (!DnCmdLine_HasArgument(DnCmdLine_GetMain(), DN_STR_VIEW_LITERAL("-string"))) {
+  if (!DnCmdLine_HasArgument(DnCmdLine_GetMain(), DN_STR_VIEW("-string"))) {
     return;
   }
 

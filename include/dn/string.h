@@ -14,7 +14,7 @@
 
 // Creating string view from literal. Avoids calling strlen() by deducing length
 // at compile time. Returns struct directly to satisfy constexpr requirements.
-#define DN_STR_VIEW_LITERAL(text) \
+#define DN_STR_VIEW(text) \
   (DnStrView) { \
     .data = text, \
     .length = sizeof(text) - 1, \
@@ -22,7 +22,7 @@
 
 // Creating string from literal. Avoids calling strlen() by deducing length at
 // compile time. Must be destroyed with DnStr_Destroy() to free memory.
-#define DN_STR_LITERAL(allocator, text) DnStr_FromCStrLength(allocator, text, sizeof(text) - 1)
+#define DN_STR(allocator, text) DnStr_FromCStrLength(allocator, text, sizeof(text) - 1)
 
 // == STRING VIEW STRUCT ==================================================== //
 

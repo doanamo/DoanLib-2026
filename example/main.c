@@ -83,7 +83,7 @@ DN_DEFINE_MAIN_ENTRY() {
   };
 
   DnAppConfig config = {
-    .windowTitle = DN_STR_VIEW_LITERAL("DoanExample"),
+    .windowTitle = DN_STR_VIEW("DoanExample"),
     .windowWidth = 1024,
     .windowHeight = 576,
   };

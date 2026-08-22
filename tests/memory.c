@@ -180,7 +180,7 @@ void DnTest_MemoryArena() {
 }
 
 void DnTest_Memory() {
-  if (!DnCmdLine_HasArgument(DnCmdLine_GetMain(), DN_STR_VIEW_LITERAL("-memory"))) {
+  if (!DnCmdLine_HasArgument(DnCmdLine_GetMain(), DN_STR_VIEW("-memory"))) {
     return;
   }
 

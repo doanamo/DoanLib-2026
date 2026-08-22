@@ -38,7 +38,7 @@ static bool DnApp_Init(DnApp* app, const DnAppConfig* config) {
 
   DnStrView windowTitle = config->windowTitle;
   if (DnStrView_IsEmpty(windowTitle)) {
-    windowTitle = DN_STR_VIEW_LITERAL("DoanLib Window");
+    windowTitle = DN_STR_VIEW("DoanLib Window");
   }
 
   i32 windowWidth = config->windowWidth;

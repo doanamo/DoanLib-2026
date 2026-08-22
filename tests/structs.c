@@ -2,7 +2,7 @@
 #include <dn/main.h>
 
 void DnTest_Structs() {
-  if (!DnCmdLine_HasArgument(DnCmdLine_GetMain(), DN_STR_VIEW_LITERAL("-structs"))) {
+  if (!DnCmdLine_HasArgument(DnCmdLine_GetMain(), DN_STR_VIEW("-structs"))) {
     return;
   }
 
