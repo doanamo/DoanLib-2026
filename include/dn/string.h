@@ -79,21 +79,19 @@ extern const DnStrView DnStrView_LowerCase;
 
 // == STRING VIEW METHODS =================================================== //
 
-// #todo: Rename prefix from DnStrView to DnStr even if operating on views.
-
 // Returns substring of a string view.
-DnStrView DnStrView_SubStr(DnStrView view, DnRange range);
+DnStrView DnStr_SubStr(DnStrView view, DnRange range);
 
 // Compares two string views.
-bool DnStrView_Compare(DnStrView view, DnStrView other);
+bool DnStr_Compare(DnStrView view, DnStrView other);
 
 // Finds the first occurrence in a string view. Returns positive integer for
 // position if found, zero if not found.
-i64 DnStrView_Find(DnStrView view, DnStrView occurrence);
+i64 DnStr_Find(DnStrView view, DnStrView occurrence);
 
 // Finds the last occurrence in a string view. Returns
 // positive integer for position if found, zero if not found.
-i64 DnStrView_FindReverse(DnStrView view, DnStrView occurrence);
+i64 DnStr_FindReverse(DnStrView view, DnStrView occurrence);
 
 // == STRING STRUCT ========================================================= //
 

@@ -54,7 +54,7 @@ char* DnStrView_ToCStr(const DnMemAllocator* allocator, DnStrView view) {
 
 // == STRING VIEW FUNCTIONS ================================================= //
 
-DnStrView DnStrView_SubStr(DnStrView view, DnRange range) {
+DnStrView DnStr_SubStr(DnStrView view, DnRange range) {
   DN_ASSERT(DnStrView_IsValid(view));
   DnRange_ToIndices(&range, view.length);
 
@@ -64,14 +64,14 @@ DnStrView DnStrView_SubStr(DnStrView view, DnRange range) {
   };
 }
 
-bool DnStrView_Compare(DnStrView view, DnStrView other) {
+bool DnStr_Compare(DnStrView view, DnStrView other) {
   DN_ASSERT(DnStrView_IsValid(view));
   DN_ASSERT(DnStrView_IsValid(other));
 
   return memcmp(view.data, other.data, other.length) == 0;
 }
 
-i64 DnStrView_Find(DnStrView view, DnStrView occurrence) {
+i64 DnStr_Find(DnStrView view, DnStrView occurrence) {
   DN_ASSERT(DnStrView_IsValid(view));
   DN_ASSERT(DnStrView_IsValid(occurrence));
 
@@ -95,7 +95,7 @@ i64 DnStrView_Find(DnStrView view, DnStrView occurrence) {
   return 0;
 }
 
-i64 DnStrView_FindReverse(DnStrView view, DnStrView occurrence) {
+i64 DnStr_FindReverse(DnStrView view, DnStrView occurrence) {
   DN_ASSERT(DnStrView_IsValid(view));
   DN_ASSERT(DnStrView_IsValid(occurrence));
 
