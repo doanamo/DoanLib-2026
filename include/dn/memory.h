@@ -200,7 +200,7 @@ const DnMemAllocator* DnMem_DefaultAllocator();
 
 // Standard C library malloc memory allocator. Should be used only when
 // interfacing with external libraries or when paired with memory debugging
-// tools such as Valgrin or ASAN.
+// tools such as Valgrind or ASAN.
 const DnMemAllocator* DnMem_MallocAllocator();
 
 // Large allocator that puts individual allocations into separate dedicated
