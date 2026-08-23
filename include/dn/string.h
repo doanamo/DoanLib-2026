@@ -155,7 +155,7 @@ const char* DnStr_AsCStr(const DnStr* string);
 // == STRING METHODS ======================================================== //
 
 // Ensures string capacity for specified length.
-void DnStr_Reserve(const DnMemAllocator* allocator, DnStr* string, u64 length);
+void DnStr_Reserve(const DnMemAllocator* allocator, DnStr* string, u64 capacity);
 
 // Clears string content without freeing memory.
 void DnStr_Clear(DnStr* string);

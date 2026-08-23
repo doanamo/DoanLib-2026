@@ -45,7 +45,7 @@ DnStr DnStr_Clone(const DnMemAllocator* allocator, const DnStr* string) {
 
   return (DnStr) {
     .data = data,
-    .capacity = string->length + 1,
+    .capacity = string->length,
     .length = string->length
   };
 }
@@ -77,7 +77,7 @@ DnStr DnStr_FromView(const DnMemAllocator* allocator, DnStrView view) {
 
   return (DnStr) {
     .data = data,
-    .capacity = view.length + 1,
+    .capacity = view.length,
     .length = view.length
   };
 }
@@ -95,7 +95,7 @@ DnStr DnStr_FromCStr(const DnMemAllocator* allocator, const char* string) {
 
   return (DnStr) {
     .data = data,
-    .capacity = length + 1,
+    .capacity = length,
     .length = length
   };
 }
@@ -113,7 +113,7 @@ DnStr DnStr_FromCStrLength(const DnMemAllocator* allocator, const char* string, 
 
   return (DnStr) {
     .data = data,
-    .capacity = length + 1,
+    .capacity = length,
     .length = length
   };
 }
@@ -125,9 +125,10 @@ bool DnStr_IsEmpty(const DnStr* string) {
 bool DnStr_IsValid(const DnStr* string) {
   DN_ASSERT(string != nullptr);
   DN_ASSERT(string->length <= INT64_MAX);
+  DN_ASSERT(string->capacity >= string->length);
 
   if (string->data) {
-    return string->capacity > 0;
+    return string->capacity >= 0;
   }
   else {
     return string->capacity == 0 && string->length == 0;
@@ -147,14 +148,13 @@ const char* DnStr_AsCStr(const DnStr* string) {
 
 // == STRING FUNCTIONS ====================================================== //
 
-void DnStr_Reserve(const DnMemAllocator* allocator, DnStr* string, u64 length) {
+void DnStr_Reserve(const DnMemAllocator* allocator, DnStr* string, u64 capacity) {
   DN_ASSERT(allocator != nullptr);
   DN_ASSERT(DnStr_IsValid(string));
 
-  u64 newCapacity = length + 1;
-  if (newCapacity > string->capacity) {
-    string->data = DN_MEM_REALLOC_TYPES(allocator, string->data, char, newCapacity);
-    string->capacity = newCapacity;
+  if (capacity > string->capacity) {
+    string->data = DN_MEM_REALLOC_TYPES(allocator, string->data, char, capacity + 1);
+    string->capacity = capacity;
   }
 }
 

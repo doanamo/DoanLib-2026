@@ -55,14 +55,14 @@ void DnTest_StringCreate() {
   DN_ASSERT(!DnStr_IsEmpty(&string));
   DN_ASSERT(DnStr_IsValid(&string));
   DN_ASSERT(string.data != nullptr);
-  DN_ASSERT(string.capacity == 6);
+  DN_ASSERT(string.capacity == 5);
   DN_ASSERT(string.length == 5);
 
   DnStr clone = DnStr_Clone(DnMem_DefaultAllocator(), &string);
   DN_ASSERT(!DnStr_IsEmpty(&clone));
   DN_ASSERT(DnStr_IsValid(&clone));
   DN_ASSERT(clone.data != nullptr);
-  DN_ASSERT(clone.capacity == 6);
+  DN_ASSERT(clone.capacity == 5);
   DN_ASSERT(clone.length == 5);
 
   const char* cstring = DnStr_AsCStr(&string);
@@ -75,7 +75,7 @@ void DnTest_StringCreate() {
   DN_ASSERT(!DnStr_IsEmpty(&string));
   DN_ASSERT(DnStr_IsValid(&string));
   DN_ASSERT(string.data != nullptr);
-  DN_ASSERT(string.capacity == 10);
+  DN_ASSERT(string.capacity == 9);
   DN_ASSERT(string.length == 9);
 
   DnStr_Destroy(DnMem_DefaultAllocator(), &string);
@@ -84,7 +84,7 @@ void DnTest_StringCreate() {
   DN_ASSERT(!DnStr_IsEmpty(&string));
   DN_ASSERT(DnStr_IsValid(&string));
   DN_ASSERT(string.data != nullptr);
-  DN_ASSERT(string.capacity == 10);
+  DN_ASSERT(string.capacity == 9);
   DN_ASSERT(string.length == 9);
 
   DnStr_Destroy(DnMem_DefaultAllocator(), &string);
@@ -93,7 +93,7 @@ void DnTest_StringCreate() {
   DN_ASSERT(!DnStr_IsEmpty(&string));
   DN_ASSERT(DnStr_IsValid(&string));
   DN_ASSERT(string.data != nullptr);
-  DN_ASSERT(string.capacity == 6);
+  DN_ASSERT(string.capacity == 5);
   DN_ASSERT(string.length == 5);
 
   DnStr_Destroy(DnMem_DefaultAllocator(), &string);
@@ -102,20 +102,20 @@ void DnTest_StringCreate() {
 void DnTest_StringMethods() {
   DnStr string = DnStr_Empty();
   DnStr_Reserve(DnMem_DefaultAllocator(), &string, 10);
-  DN_ASSERT(string.capacity == 11);
+  DN_ASSERT(string.capacity == 10);
 
   DnStr_Append(DnMem_DefaultAllocator(), &string, DN_STR_VIEW("Hello "));
   DN_ASSERT(!DnStr_IsEmpty(&string));
   DN_ASSERT(DnStr_IsValid(&string));
   DN_ASSERT(string.data != nullptr);
-  DN_ASSERT(string.capacity == 11);
+  DN_ASSERT(string.capacity == 10);
   DN_ASSERT(string.length == 6);
 
   DnStr_Append(DnMem_DefaultAllocator(), &string, DN_STR_VIEW("world!"));
   DN_ASSERT(!DnStr_IsEmpty(&string));
   DN_ASSERT(DnStr_IsValid(&string));
   DN_ASSERT(string.data != nullptr);
-  DN_ASSERT(string.capacity >= 13);
+  DN_ASSERT(string.capacity >= 12);
   DN_ASSERT(string.length == 12);
 
   // TODO: Fix crashing DnStr_Concat() because of missing argument count.
@@ -125,7 +125,7 @@ void DnTest_StringMethods() {
   DN_ASSERT(!DnStr_IsEmpty(&string));
   DN_ASSERT(DnStr_IsValid(&string));
   DN_ASSERT(string.data != nullptr);
-  DN_ASSERT(string.capacity >= 13);
+  DN_ASSERT(string.capacity >= 12);
   DN_ASSERT(string.length == 12);
 
   DnStr_Clear(&string);
