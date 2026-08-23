@@ -118,6 +118,10 @@ DnStr DnStr_FromCStrLength(const DnMemAllocator* allocator, const char* string, 
   };
 }
 
+bool DnStr_IsOwning(const DnStr* string) {
+  return string->data != nullptr;
+}
+
 bool DnStr_IsEmpty(const DnStr* string) {
   return string->length == 0;
 }

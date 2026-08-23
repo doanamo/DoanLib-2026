@@ -1,4 +1,5 @@
 #include "dn/memory.h"
+#include "dn/string.h"
 #include "dn/utility.h"
 #include <stdio.h>
 
@@ -70,7 +71,7 @@ bool DnUtil_ReadTextFile(const DnMemAllocator* allocator, DnStrView path, DnStr*
     return false;
   }
 
-  // #todo: Assert that existing string doesn't own memory.
+  DN_ASSERT(!DnStr_IsOwning(string));
   *string = DnStr_Own((char*)data, size);
   return true;
 }
@@ -85,6 +86,7 @@ bool DnUtil_ReadBinaryFile(const DnMemAllocator* allocator, DnStrView path, DnAr
     return false;
   }
 
+  DN_ASSERT(!DnArray_IsOwning(array));
   *array = DnArray_Own(u8, data, size);
   return true;
 }

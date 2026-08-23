@@ -58,3 +58,11 @@
     auto _internal = DN_ARRAY_TO_INTERNAL(array); \
     DnArrayInternal_Clear(&_internal); \
   })
+
+#define DnArray_IsOwning(array) ({ \
+    array->data != nullptr; \
+  })
+
+#define DnArray_IsEmpty(array) ({ \
+    array->length == 0; \
+  })

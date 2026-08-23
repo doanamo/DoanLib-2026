@@ -137,6 +137,9 @@ DnStr DnStr_FromCStr(const DnMemAllocator* allocator, const char* string);
 // DnStr_Destroy() to free memory.
 DnStr DnStr_FromCStrLength(const DnMemAllocator* allocator, const char* string, u64 length);
 
+// Checks whether string is owning memory.
+bool DnStr_IsOwning(const DnStr* string);
+
 // Checks whether string is empty.
 bool DnStr_IsEmpty(const DnStr* string);
 
