@@ -4,14 +4,15 @@
 
 // == FILE UTILITY ========================================================== //
 
-bool DnUtils_ReadFile(const DnMemAllocator* allocator, DnStrView path, u8** outData, u64* outSize) {
+bool DnUtil_ReadFileInternal(const DnMemAllocator* allocator, DnStrView path, u8** data, u64* size, bool nullTerminate) {
   DN_ASSERT(allocator);
-  DN_ASSERT(outData);
-  DN_ASSERT(outSize);
+  DN_ASSERT(data);
+  DN_ASSERT(size);
 
   bool success = false;
   FILE* file = nullptr;
-  u8* data = nullptr;
+  u8* fileData = nullptr;
+  i64 fileSize = 0;
 
   DnMemTempScope tempScope = DnMemTemp_PushScope();
 
@@ -22,23 +23,28 @@ bool DnUtils_ReadFile(const DnMemAllocator* allocator, DnStrView path, u8** outD
   }
 
   fseek(file, 0, SEEK_END);
-  i64 size = ftell(file);
+  fileSize = ftell(file);
   fseek(file, 0, SEEK_SET);
 
-  if (size < 0) {
+  if (fileSize < 0) {
     goto error;
   }
 
-  data = DN_MEM_ALLOC(allocator, (u64)size, DnMem_DefaultAlignment);
-  u64 read = fread(data, 1, (u64)size, file);
+  fileData = DN_MEM_ALLOC(allocator, (u64)fileSize, DnMem_DefaultAlignment);
+  u64 read = fread(fileData, 1, (u64)fileSize + (u64)nullTerminate, file);
 
-  if (read != (u64)size) {
+  if (read != (u64)fileSize) {
     goto error;
+  }
+
+  if (nullTerminate) {
+    fileData[fileSize] = (u8)'\0';
+    fileSize += 1;
   }
 
   success = true;
-  *outData = data;
-  *outSize = (u64)size;
+  *data = fileData;
+  *size = (u64)fileSize;
 
 error:
   if (file) {
@@ -46,10 +52,39 @@ error:
   }
 
   if (!success) {
-    DN_MEM_FREE(allocator, data);
+    DN_MEM_FREE(allocator, fileData);
   }
 
   DnMemTemp_PopScope(&tempScope);
 
   return success;
+}
+
+bool DnUtil_ReadTextFile(const DnMemAllocator* allocator, DnStrView path, DnStr* string) {
+  DN_ASSERT(allocator);
+  DN_ASSERT(string);
+
+  u8* data;
+  u64 size;
+  if (!DnUtil_ReadFileInternal(allocator, path, &data, &size, true)) {
+    return false;
+  }
+
+  // #todo: Assert that existing string doesn't own memory.
+  *string = DnStr_Own((char*)data, size);
+  return true;
+}
+
+bool DnUtil_ReadBinaryFile(const DnMemAllocator* allocator, DnStrView path, DnArray(u8)* array) {
+  DN_ASSERT(allocator);
+  DN_ASSERT(array);
+
+  u8* data;
+  u64 size;
+  if (!DnUtil_ReadFileInternal(allocator, path, &data, &size, false)) {
+    return false;
+  }
+
+  *array = DnArray_Own(u8, data, size);
+  return true;
 }
