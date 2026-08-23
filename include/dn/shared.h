@@ -105,7 +105,7 @@ void DnAssert_Internal(const char* expression, const char* file, u64 line);
 
 // Static assertion for comparing types with qualifiers.
 #define DN_ASSERT_TYPES_EQUAL(left, right) \
-  static_assert(_Generic(left, right: true, default: false), \
+  static_assert(_Generic(typeof(left), typeof(right): true, default: false), \
   "Types are not equal: " #left " and " #right);
 
 // Static assertion for comparing types without qualifiers.
