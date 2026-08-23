@@ -1,7 +1,5 @@
 #pragma once
 
-// == STANDARD INCLUDES ===================================================== //
-
 #include <stddef.h>
 #include <stdbool.h>
 #include <stdint.h>
@@ -21,16 +19,26 @@ typedef uint64_t u64;
 typedef float f32;
 typedef double f64;
 
+// == INTERNAL INCLUDE ====================================================== //
+
+#include "internal/shared.h"
+
 // == GLOBAL DEFINES ======================================================== //
 
 // Defines whether logging is enabled.
-#define DN_LOG_ENABLED !DN_CONFIG_RELEASE
+#ifndef DN_LOG_ENABLED
+  #define DN_LOG_ENABLED !DN_CONFIG_RELEASE
+#endif
 
 // Defines whether logging should include source file and line.
-#define DN_LOG_WITH_SOURCE_LINE DN_CONFIG_DEBUG
+#ifndef DN_LOG_WITH_SOURCE_LINE
+  #define DN_LOG_WITH_SOURCE_LINE DN_CONFIG_DEBUG
+#endif
 
 // Defines whether assertions are enabled.
-#define DN_ASSERT_ENABLED !DN_CONFIG_RELEASE
+#ifndef DN_ASSERT_ENABLED
+  #define DN_ASSERT_ENABLED !DN_CONFIG_RELEASE
+#endif
 
 // == COMPILER MACROS ======================================================= //
 
@@ -63,24 +71,24 @@ typedef double f64;
 
 // == LOGGING MACROS ======================================================== //
 
-#if DN_LOG_ENABLED
-  void DnLog_Info(const char* format, const char* file, u64 line, ...);
-  void DnLog_Error(const char* format, const char* file, u64 line, ...);
+// Always log info message using printf-style formatting.
+#define DN_LOG_ALWAYS_INFO(format, ...) DnLog_Info(format, __FILE__, __LINE__ __VA_OPT__(,) __VA_ARGS__)
 
+// Always log error message using printf-style formatting.
+#define DN_LOG_ALWAYS_ERROR(format, ...) DnLog_Error(format, __FILE__, __LINE__ __VA_OPT__(,) __VA_ARGS__)
+
+#if DN_LOG_ENABLED
   // Logs info message using printf-style formatting.
-  #define DN_LOG_INFO(format, ...) DnLog_Info(format, __FILE__, __LINE__ __VA_OPT__(,) __VA_ARGS__)
+  #define DN_LOG_INFO(format, ...) DN_LOG_ALWAYS_INFO(format, __VA_ARGS__)
 
   // Logs error message using printf-style formatting.
-  #define DN_LOG_ERROR(format, ...) DnLog_Error(format, __FILE__, __LINE__ __VA_OPT__(,) __VA_ARGS__)
+  #define DN_LOG_ERROR(format, ...) DN_LOG_ALWAYS_ERROR(format, __VA_ARGS__)
 #else
   #define DN_LOG_INFO(format, ...)
   #define DN_LOG_ERROR(format, ...)
-#endif // DN_LOG_ENABLED
+#endif
 
 // == ASSERTION MACROS ====================================================== //
-
-// Internal assert implementation function.
-void DnAssert_Internal(const char* expression, const char* file, u64 line);
 
 // Assertion macro that is always executed, even when assertions are disabled.
 #define DN_ASSERT_ALWAYS(expression) ({ \

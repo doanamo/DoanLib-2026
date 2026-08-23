@@ -16,17 +16,17 @@ static_assert(sizeof(f64) == 8);
 
 // == LOGGING =============================================================== //
 
-#if DN_LOG_ENABLED
-
-void DnLog_Epilogue(FILE* stream, const char* file, u64 line) {
+void DnLog_Epilogue(FILE* stream, const char* file, u32 line) {
 #if DN_LOG_WITH_SOURCE_LINE
-  fprintf(stream, " [%s:%llu]\n", file, line);
+  fprintf(stream, " [%s:%u]\n", file, line);
 #else
+  DN_UNUSED(file);
+  DN_UNUSED(line);
   fprintf(stream, "\n");
 #endif
 }
 
-void DnLog_Info(const char* format, const char* file, u64 line, ...) {
+void DnLog_Info(const char* format, const char* file, u32 line, ...) {
   va_list args;
   va_start(args, line);
   vfprintf(stdout, format, args);
@@ -35,7 +35,7 @@ void DnLog_Info(const char* format, const char* file, u64 line, ...) {
   va_end(args);
 }
 
-void DnLog_Error(const char* format, const char* file, u64 line, ...) {
+void DnLog_Error(const char* format, const char* file, u32 line, ...) {
   va_list args;
   va_start(args, line);
   vfprintf(stderr, format, args);
@@ -45,12 +45,13 @@ void DnLog_Error(const char* format, const char* file, u64 line, ...) {
   va_end(args);
 }
 
-#endif // DN_LOG_ENABLED
-
 // == ASSERTION ============================================================= //
 
-void DnAssert_Internal(const char* expression, const char* file, u64 line) {
-  DN_LOG_ERROR("Assertion failed: %s [%s:%llu]", expression, file, line); \
+void DnAssert_Internal(const char* expression, const char* file, u32 line) {
+  DN_UNUSED(expression);
+  DN_UNUSED(file);
+  DN_UNUSED(line);
+  DN_LOG_ALWAYS_ERROR("Assertion failed: %s [%s:%u]", expression, file, line); \
   DN_ABORT();
 }
 

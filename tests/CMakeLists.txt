@@ -12,10 +12,11 @@ set(TEST_SOURCE_FILES
 )
 
 add_executable(DoanTests "main.c" ${TEST_SOURCE_FILES})
+target_compile_definitions(DoanTests PRIVATE "DN_LOG_ENABLED=1")
+target_compile_definitions(DoanTests PRIVATE "DN_ASSERT_ENABLED=1")
 target_link_libraries(DoanTests PRIVATE DoanLib)
 dn_target_setup(DoanTests)
 
-#todo: Always enable asserts for Test in Release mode.
 
 add_test(NAME "DoanTest.Memory" COMMAND DoanTests -memory)
 add_test(NAME "DoanTest.String" COMMAND DoanTests -string)
