@@ -5,11 +5,26 @@
 // == ARRAY ================================================================= //
 
 #define DnArray(Type) \
-  struct { \
+  struct DnArray_##Type { \
     Type* data; \
     u64 capacity; \
     u64 length; \
-  }
+  } 
+
+// #todo: Create/Destroy/From interface similar to DnStr?
+
+// Creates an array by owning existing memory. The length of data pointer must
+// match the actual capacity of the memory block. Must be destroyed with
+// DnArray_Deinit() to free memory.
+#define DnArray_Own(type, data, length) (({ \
+    auto _data = data; \
+    auto _length = length; \
+    DN_ASSERT_TYPES_EQUAL(type, *_data); \
+    DnArray(type) array = {}; \
+    auto _internal = DN_ARRAY_TO_INTERNAL(&array); \
+    DnArrayInternal_Own(&_internal, (void*)_data, _length, sizeof(type), alignof(type)); \
+    array; \
+  }))
 
 #define DnArray_Init(allocator, array, initialCapacity) ({ \
     auto _internal = DN_ARRAY_TO_INTERNAL(array); \

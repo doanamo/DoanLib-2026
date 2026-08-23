@@ -24,6 +24,7 @@ typedef struct DnArrayInternal {
     }; \
   })
 
+void DnArrayInternal_Own(DnArrayInternal* array, void* data, u64 elementCount, u64 typeSize, u64 typeAlignment);
 void DnArrayInternal_Init(const DnMemAllocator* allocator, DnArrayInternal* array, u64 initialCapacity);
 void DnArrayInternal_Deinit(const DnMemAllocator* allocator, DnArrayInternal* array);
 void DnArrayInternal_Reserve(const DnMemAllocator* allocator, DnArrayInternal* array, u64 exactCapacity);
