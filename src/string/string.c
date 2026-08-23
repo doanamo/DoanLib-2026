@@ -50,6 +50,20 @@ DnStr DnStr_Clone(const DnMemAllocator* allocator, const DnStr* string) {
   };
 }
 
+DnStr DnStr_Own(char* data, u64 size) {
+  if (data == nullptr || size == 0)
+    return DnStr_Empty();
+
+  DN_ASSERT(size);
+  DN_ASSERT(data[size - 1] == '\0');
+
+  return (DnStr) {
+    .data = data,
+    .capacity = size,
+    .length = size - 1
+  };
+}
+
 DnStr DnStr_FromView(const DnMemAllocator* allocator, DnStrView view) {
   DN_ASSERT(allocator != nullptr);
   DN_ASSERT(DnStrView_IsValid(view));

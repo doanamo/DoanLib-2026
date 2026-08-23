@@ -3,6 +3,8 @@
 #include "shared.h"
 #include "memory.h"
 
+// #todo: Make functions accept DnStr/View by value when not modified.
+
 // == STRING MACROS ========================================================= //
 
 // Printf format string for string view and its size.
@@ -77,6 +79,8 @@ extern const DnStrView DnStrView_LowerCase;
 
 // == STRING VIEW METHODS =================================================== //
 
+// #todo: Rename prefix from DnStrView to DnStr even if operating on views.
+
 // Returns substring of a string view.
 DnStrView DnStrView_SubStr(DnStrView view, DnRange range);
 
@@ -101,32 +105,38 @@ typedef struct DnStr {
   u64 length;
 } DnStr;
 
+// #todo: Remove in favor of simple {} initialization with zeroes.
 // Creates an empty string without any allocation. Even though not necessary, it
 // is still a good practice to call DnStr_Destroy() on any string that might
 // have been modified from initial empty construction.
 DnStr DnStr_Empty();
 
-// Creates an empty string with specified capacity.
-// Must be destroyed with DnStr_Destroy() to free memory.
+// Creates an empty string with specified capacity. Must be destroyed with
+// DnStr_Destroy() to free memory.
 DnStr DnStr_Create(const DnMemAllocator* allocator, u64 capacity);
 
 // Destroys a string and frees its memory.
 void DnStr_Destroy(const DnMemAllocator* allocator, DnStr* string);
 
-// Creates a string copy from another string.
-// Must be destroyed with DnStr_Destroy() to free memory.
+// Creates a string copy from another string. Must be destroyed with
+// DnStr_Destroy() to free memory.
 DnStr DnStr_Clone(const DnMemAllocator* allocator, const DnStr* string);
 
-// Creates a string copy from a string view.
+// Creates a string by owning existing memory. Data pointer must include a null
+// terminator and the size must match the actual capacity of the memory block.
 // Must be destroyed with DnStr_Destroy() to free memory.
+DnStr DnStr_Own(char* data, u64 size);
+
+// Creates a string copy from a string view. Must be destroyed with
+// DnStr_Destroy() to free memory.
 DnStr DnStr_FromView(const DnMemAllocator* allocator, DnStrView view);
 
-// Creates a string copy from a null-terminated C string.
-// Must be destroyed with DnStr_Destroy() to free memory.
+// Creates a string copy from a null-terminated C string. Must be destroyed with
+// DnStr_Destroy() to free memory.
 DnStr DnStr_FromCStr(const DnMemAllocator* allocator, const char* string);
 
-// Creates a string from memory and known length.
-// Must be destroyed with DnStr_Destroy() to free memory.
+// Creates a string from memory and known length. Must be destroyed with
+// DnStr_Destroy() to free memory.
 DnStr DnStr_FromCStrLength(const DnMemAllocator* allocator, const char* string, u64 length);
 
 // Checks whether string is empty.
