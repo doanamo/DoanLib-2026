@@ -3,14 +3,6 @@
 
 // == STRING STRUCT ========================================================= //
 
-DnStr DnStr_Empty() {
-  return (DnStr) {
-    .data = nullptr,
-    .capacity = 0,
-    .length = 0
-  };
-}
-
 DnStr DnStr_Create(const DnMemAllocator* allocator, u64 capacity) {
   DN_ASSERT(allocator != nullptr);
   DN_ASSERT(capacity != 0);
@@ -38,7 +30,7 @@ DnStr DnStr_Clone(const DnMemAllocator* allocator, const DnStr* string) {
   DN_ASSERT(string != nullptr);
 
   if (string->data == nullptr)
-    return DnStr_Empty();
+    return (DnStr){};
 
   char* data = DN_MEM_ALLOC_TYPES(allocator, char, string->length + 1);
   memcpy(data, string->data, string->length + 1);
@@ -52,7 +44,7 @@ DnStr DnStr_Clone(const DnMemAllocator* allocator, const DnStr* string) {
 
 DnStr DnStr_Own(char* data, u64 size) {
   if (data == nullptr || size == 0)
-    return DnStr_Empty();
+    return (DnStr){};
 
   DN_ASSERT(size);
   DN_ASSERT(data[size - 1] == '\0');
@@ -69,7 +61,7 @@ DnStr DnStr_FromView(const DnMemAllocator* allocator, DnStrView view) {
   DN_ASSERT(DnStrView_IsValid(view));
 
   if (DnStrView_IsEmpty(view))
-    return DnStr_Empty();
+    return (DnStr){};
 
   char* data = DN_MEM_ALLOC_TYPES(allocator, char, view.length + 1);
   memcpy(data, view.data, view.length);
@@ -88,7 +80,7 @@ DnStr DnStr_FromCStr(const DnMemAllocator* allocator, const char* string) {
 
   u64 length = strlen(string);
   if (length == 0)
-    return DnStr_Empty();
+    return (DnStr){};
   
   char* data = DN_MEM_ALLOC_TYPES(allocator, char, length + 1);
   memcpy(data, string, length + 1);
@@ -105,7 +97,7 @@ DnStr DnStr_FromCStrLength(const DnMemAllocator* allocator, const char* string, 
   DN_ASSERT(string != nullptr);
 
   if (length == 0)
-    return DnStr_Empty();
+    return (DnStr){};
 
   char* data = DN_MEM_ALLOC_TYPES(allocator, char, length + 1);
   memcpy(data, string, length);

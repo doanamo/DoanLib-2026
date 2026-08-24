@@ -45,7 +45,7 @@ void DnTest_StringViewMethods() {
 }
 
 void DnTest_StringCreate() {
-  DnStr empty = DnStr_Empty();
+  DnStr empty = {};
   DN_ASSERT(DnStr_IsEmpty(&empty));
   DN_ASSERT(DnStr_IsValid(&empty));
 
@@ -100,7 +100,7 @@ void DnTest_StringCreate() {
 }
 
 void DnTest_StringMethods() {
-  DnStr string = DnStr_Empty();
+  DnStr string = {};
   DnStr_Reserve(DnMem_DefaultAllocator(), &string, 10);
   DN_ASSERT(string.capacity == 10);
 

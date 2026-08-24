@@ -103,12 +103,6 @@ typedef struct DnStr {
   u64 length;
 } DnStr;
 
-// #todo: Remove in favor of simple {} initialization with zeroes.
-// Creates an empty string without any allocation. Even though not necessary, it
-// is still a good practice to call DnStr_Destroy() on any string that might
-// have been modified from initial empty construction.
-DnStr DnStr_Empty();
-
 // Creates an empty string with specified capacity. Must be destroyed with
 // DnStr_Destroy() to free memory.
 DnStr DnStr_Create(const DnMemAllocator* allocator, u64 capacity);

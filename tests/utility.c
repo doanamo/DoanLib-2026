@@ -6,7 +6,7 @@
 
 void DnTest_UtilityReadTextFile() {
   DnStrView filePath = DN_STR_VIEW(DN_BUILD_SOURCE_DIR "data/short.txt");
-  DnStr fileText = DnStr_Empty();
+  DnStr fileText = {};
 
   bool result = DnUtil_ReadTextFile(DnMem_DefaultAllocator(), filePath, &fileText);
   DN_ASSERT(result);
