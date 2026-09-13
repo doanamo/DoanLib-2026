@@ -25,7 +25,7 @@ void DnStr_Destroy(const DnMemAllocator* allocator, DnStr* string) {
   DN_MEM_FREE(allocator, string->data);
 }
 
-DnStr DnStr_TakeData(char* data, u32 size) {
+DnStr DnStr_Own(char* data, u32 size) {
   if (data == nullptr || size == 0)
     return (DnStr){};
 

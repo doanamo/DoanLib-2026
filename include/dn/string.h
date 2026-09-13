@@ -113,7 +113,7 @@ void DnStr_Destroy(const DnMemAllocator* allocator, DnStr* string);
 // include a null terminator. Must be destroyed with DnStr_Destroy() to free
 // memory. Capacity is initially assumed to be equal to size, but does not need
 // to be provided since reallocation calls with lower actual capacity are valid.
-DnStr DnStr_TakeData(char* data, u32 size);
+DnStr DnStr_Own(char* data, u32 size);
 
 // Creates a string copy from a string view. Must be destroyed with
 // DnStr_Destroy() to free memory.
