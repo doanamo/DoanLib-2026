@@ -33,7 +33,7 @@ char* DnStrView_ToCStr(const DnMemAllocator* allocator, DnStrView view) {
   DN_ASSERT(allocator != nullptr);
   DN_ASSERT(DnStrView_IsValid(view));
 
-  char* result = (char*)DN_MEM_ALLOC(allocator, view.length + 1, DnMem_DefaultAlignment);
+  char* result = (char*)DnMem_Alloc(allocator, view.length + 1, DnMem_DefaultAlignment);
   if (!DnStrView_IsEmpty(view)) {
     memcpy(result, view.data, view.length);
   }

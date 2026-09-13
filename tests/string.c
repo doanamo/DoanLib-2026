@@ -32,7 +32,7 @@ void DnTest_StringViewCreate() {
   DN_ASSERT(string[4] == 'b');
   DN_ASSERT(string[5] == '\0');
 
-  DN_MEM_FREE(DnMem_DefaultAllocator(), string);
+  DnMem_Free(DnMem_DefaultAllocator(), string);
 }
 
 void DnTest_StringViewMethods() {

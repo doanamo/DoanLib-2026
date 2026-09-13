@@ -1,5 +1,6 @@
 #include "dn/memory.h"
 #include "dn/shared.h"
+#include "dn/math.h"
 
 // == MEMORY ARENA STRUCTS ================================================== //
 
@@ -54,7 +55,7 @@ static void DnMemArena_InitChunk(DnMemArenaChunk* chunk, u64 chunkSize) {
 }
 
 static DnMemArenaChunk* DnMemArena_CreateChunk(u64 chunkSize) {
-  DN_ASSERT(DN_MEM_IS_ALIGNED(chunkSize, DnMem_ReservationGranularity));
+  DN_ASSERT(DnIsAligned(chunkSize, DnMem_ReservationGranularity));
   u8* chunkMemory = (u8*)DnMemVirtual_Commit(nullptr, chunkSize);
   DN_ASSERT_ALWAYS(chunkMemory);
 
@@ -71,9 +72,9 @@ static DnMemArenaAllocation* DnMemArena_GetAllocationHeader(void* allocation) {
 
 static void* DnMemArena_Alloc(const DnMemAllocator* allocator, u64 size, u64 alignment) {
   DN_ASSERT(size > 0);
-  size = DN_MEM_ALIGN_UP(size, DnMem_DefaultAlignment);
-  alignment = DN_MAX(alignment, DnMem_DefaultAlignment);
-  DN_ASSERT(DN_MEM_IS_ALIGNED(alignment, DnMem_DefaultAlignment));
+  size = DnAlignUp(size, DnMem_DefaultAlignment);
+  alignment = DnMax(alignment, DnMem_DefaultAlignment);
+  DN_ASSERT(DnIsAligned(alignment, DnMem_DefaultAlignment));
 
   DN_ASSERT(allocator);
   DnMemArena* arena = (DnMemArena*)allocator->context;
@@ -92,8 +93,8 @@ static void* DnMemArena_Alloc(const DnMemAllocator* allocator, u64 size, u64 ali
   while (true) {
     // Align pointer and see if it fits within the current chunk.
     // Account for the allocation header placed before aligned address.
-    DN_ASSERT(DN_MEM_IS_ALIGNED((u64)chunk->free, DnMem_DefaultAlignment));
-    address = (u8*)DN_MEM_ALIGN_UP((u64)chunk->free + sizeof(DnMemArenaAllocation), alignment);
+    DN_ASSERT(DnIsAligned((u64)chunk->free, DnMem_DefaultAlignment));
+    address = (u8*)DnAlignUp((u64)chunk->free + sizeof(DnMemArenaAllocation), alignment);
     if (address + size <= chunk->end)
       break;
 
@@ -189,7 +190,7 @@ static void* DnMemArena_Realloc(const DnMemAllocator* allocator, void* allocatio
 
   if (allocation) {
     DnMemArenaAllocation* header = DnMemArena_GetAllocationHeader(allocation);
-    memcpy(reallocation, allocation, DN_MIN(header->size, size));
+    memcpy(reallocation, allocation, DnMin(header->size, size));
     DnMemArena_Free(allocator, allocation);
   }
 
@@ -206,7 +207,7 @@ const DnMemAllocator* DnMemArena_GetAllocator(const DnMemArena* arena) {
 DnMemArena* DnMemArena_Create(u64 chunkSize) {
   DN_ASSERT(chunkSize > 0);
 
-  chunkSize = DN_MEM_ALIGN_UP(chunkSize, DnMem_ReservationGranularity);
+  chunkSize = DnAlignUp(chunkSize, DnMem_ReservationGranularity);
   u8* memory = (u8*)DnMemVirtual_Commit(nullptr, chunkSize);
   DN_ASSERT_ALWAYS(memory);
 

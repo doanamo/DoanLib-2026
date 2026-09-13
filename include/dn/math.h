@@ -5,28 +5,28 @@
 
 // == MATH MACROS =========================================================== //
 
-// Returns the maximum of two values.
-#define DN_MAX(a, b) ({ \
-    auto _a = (a); \
-    auto _b = (b); \
-    _a > _b ? _a : _b; \
-  })
-
 // Returns the minimum of two values.
-#define DN_MIN(a, b) ({ \
+#define DnMin(a, b) ({ \
     auto _a = (a); \
     auto _b = (b); \
     _a < _b ? _a : _b; \
   })
 
+// Returns the maximum of two values.
+#define DnMax(a, b) ({ \
+    auto _a = (a); \
+    auto _b = (b); \
+    _a > _b ? _a : _b; \
+  })
+
 // Checks whether the given value is a power of 2.
-#define DN_IS_POW2(value) ({ \
+#define DnIsPow2(value) ({ \
     u64 _value = (value); \
     _value != 0 && (_value & (_value - 1)) == 0; \
   })
 
 // Compare floating-point values for near-equality.
-#define DN_NEAR_EQUAL(a, b, epsilon) ({ \
+#define DnNearEqual(a, b, epsilon) ({ \
     auto _a = (a); \
     auto _b = (b); \
     auto _epsilon = (epsilon); \
@@ -34,6 +34,24 @@
       float: fabsf, \
       double: fabs \
     )(_a - _b) <= _epsilon; \
+  })
+
+// Check whether given value is aligned to multiple of the specified size.
+// Assumes that the alignment is a power of 2. Can also be used with pointers.
+#define DnIsAligned(size, alignment) ({ \
+    u64 _size = (u64)(size); \
+    u64 _alignment = (u64)(alignment); \
+    DN_ASSERT(DnIsPow2(_alignment)); \
+    (_size & (_alignment - 1)) == 0; \
+  })
+
+// Aligns the given size up to the nearest multiple of the specified alignment.
+// Assumes that the alignment is a power of 2. Can also be used with pointers.
+#define DnAlignUp(size, alignment) ({ \
+    u64 _size = (u64)(size); \
+    u64 _alignment = (u64)(alignment); \
+    DN_ASSERT(DnIsPow2(_alignment)); \
+    ((_size) + (_alignment - 1)) & ~(_alignment - 1); \
   })
 
 // == MATH VECTORS ========================================================== //

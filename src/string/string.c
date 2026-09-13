@@ -7,7 +7,7 @@ DnStr DnStr_Create(const DnMemAllocator* allocator, u32 capacity) {
   DN_ASSERT(allocator != nullptr);
   DN_ASSERT(capacity != 0);
 
-  char* data = DN_MEM_ALLOC_TYPES(allocator, char, capacity + 1);
+  char* data = DnMem_AllocTypes(allocator, char, capacity + 1);
   data[0] = '\0';
 
   return (DnStr) {
@@ -22,7 +22,7 @@ void DnStr_Destroy(const DnMemAllocator* allocator, DnStr* string) {
   DN_ASSERT(string != nullptr);
 
   DN_ASSERT(DnStr_IsValid(*string));
-  DN_MEM_FREE(allocator, string->data);
+  DnMem_Free(allocator, string->data);
 }
 
 DnStr DnStr_Own(char* data, u32 size) {
@@ -46,7 +46,7 @@ DnStr DnStr_FromView(const DnMemAllocator* allocator, DnStrView view) {
   if (DnStrView_IsEmpty(view))
     return (DnStr){};
 
-  char* data = DN_MEM_ALLOC_TYPES(allocator, char, view.length + 1);
+  char* data = DnMem_AllocTypes(allocator, char, view.length + 1);
   memcpy(data, view.data, view.length);
   data[view.length] = '\0';
 
@@ -63,7 +63,7 @@ DnStr DnStr_FromStr(const DnMemAllocator* allocator, DnStr string) {
   if (string.data == nullptr)
     return (DnStr){};
 
-  char* data = DN_MEM_ALLOC_TYPES(allocator, char, string.length + 1);
+  char* data = DnMem_AllocTypes(allocator, char, string.length + 1);
   memcpy(data, string.data, string.length + 1);
 
   return (DnStr) {
@@ -81,7 +81,7 @@ DnStr DnStr_FromCStr(const DnMemAllocator* allocator, const char* string) {
   if (length == 0)
     return (DnStr){};
   
-  char* data = DN_MEM_ALLOC_TYPES(allocator, char, length + 1);
+  char* data = DnMem_AllocTypes(allocator, char, length + 1);
   memcpy(data, string, length + 1);
 
   return (DnStr) {
@@ -98,7 +98,7 @@ DnStr DnStr_FromCStrLength(const DnMemAllocator* allocator, const char* string, 
   if (length == 0)
     return (DnStr){};
 
-  char* data = DN_MEM_ALLOC_TYPES(allocator, char, length + 1);
+  char* data = DnMem_AllocTypes(allocator, char, length + 1);
   memcpy(data, string, length);
   data[length] = '\0';
 
@@ -147,7 +147,7 @@ void DnStr_Reserve(const DnMemAllocator* allocator, DnStr* string, u32 capacity)
   DN_ASSERT(DnStr_IsValid(*string));
 
   if (capacity > string->capacity) {
-    string->data = DN_MEM_REALLOC_TYPES(allocator, string->data, char, capacity + 1);
+    string->data = DnMem_ReallocTypes(allocator, string->data, char, capacity + 1);
     string->capacity = capacity;
   }
 }

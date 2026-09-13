@@ -31,7 +31,7 @@ bool DnUtil_ReadFileInternal(const DnMemAllocator* allocator, DnStrView path, u8
     goto error;
   }
 
-  fileData = DN_MEM_ALLOC(allocator, (u64)fileSize, DnMem_DefaultAlignment);
+  fileData = DnMem_Alloc(allocator, (u64)fileSize, DnMem_DefaultAlignment);
   u64 read = fread(fileData, 1, (u64)fileSize + (u64)nullTerminate, file);
 
   if (read != (u64)fileSize) {
@@ -53,7 +53,7 @@ error:
   }
 
   if (!success) {
-    DN_MEM_FREE(allocator, fileData);
+    DnMem_Free(allocator, fileData);
   }
 
   DnMemTemp_PopScope(&tempScope);

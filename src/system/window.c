@@ -97,7 +97,7 @@ DnSysWindow* DnSysWindow_Create() {
   DN_LOG_INFO("Creating system window");
   bool success = false;
 
-  DnSysWindow* window = DN_MEM_ALLOC_TYPE(DnMem_DefaultAllocator(), DnSysWindow);
+  DnSysWindow* window = DnMem_AllocType(DnMem_DefaultAllocator(), DnSysWindow);
   *window = (DnSysWindow) {
     .width = 1024,
     .height = 576,
@@ -170,7 +170,7 @@ void DnSysWindow_Destroy(DnSysWindow* window) {
     DestroyWindow(window->handle);
   }
 
-  DN_MEM_FREE(DnMem_DefaultAllocator(), window);
+  DnMem_Free(DnMem_DefaultAllocator(), window);
 }
 
 // == WINDOW PRESENT ======================================================== //

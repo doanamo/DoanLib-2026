@@ -1,6 +1,6 @@
 #include "dn/memory.h"
 #include "dn/system.h"
-#include <winnt.h>
+#include "dn/math.h"
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
@@ -65,7 +65,7 @@ u64 DnMemVirtual_QuerySize(void* page) {
 
 void DnMemVirtual_Decommit(void* page, u64 size) {
   DN_ASSERT(page != nullptr);
-  DN_ASSERT(DN_MEM_IS_ALIGNED(size, DnMem_SystemPageSize));
+  DN_ASSERT(DnIsAligned(size, DnMem_SystemPageSize));
 
   if (DN_UNLIKELY(VirtualFree(page, size, MEM_DECOMMIT) == 0)) {
     DN_LOG_ERROR("Failed to decommit virtual memory");

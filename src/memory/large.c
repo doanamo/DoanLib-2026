@@ -1,4 +1,5 @@
 #include "dn/memory.h"
+#include "dn/math.h"
 
 // == LARGE MEMORY ========================================================== //
 
@@ -14,7 +15,7 @@ static void* DnMemLarge_Alloc(const DnMemAllocator* allocator, u64 size, u64 ali
 
   void* allocation = DnMemVirtual_Commit(nullptr, size);
   DN_ASSERT_ALWAYS(allocation != nullptr);
-  DN_ASSERT(DN_MEM_IS_ALIGNED((u64)allocation, DnMem_SystemPageSize));
+  DN_ASSERT(DnIsAligned((u64)allocation, DnMem_SystemPageSize));
 
   return allocation;
 }
@@ -44,7 +45,7 @@ static void* DnMemLarge_Realloc(const DnMemAllocator* allocator, void* allocatio
     u64 oldSize = DnMemVirtual_QuerySize(allocation);
     DN_ASSERT(oldSize > 0);
 
-    memcpy(reallocation, allocation, DN_MIN(oldSize, size));
+    memcpy(reallocation, allocation, DnMin(oldSize, size));
     DnMemLarge_Free(allocator, allocation);
   }
 

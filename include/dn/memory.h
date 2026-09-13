@@ -1,7 +1,6 @@
 #pragma once
 
 #include "shared.h"
-#include "math.h"
 
 // == MEMORY DEFINES ======================================================== //
 
@@ -15,45 +14,27 @@
 
 // Converts a value in kilobytes (consisting of 1024 bytes each) to bytes.
 // Returns an integer value.
-#define DN_MEM_KB(kilobytes) ((u64)(kilobytes) << 10)
+#define DnMem_FromKB(kilobytes) ((u64)(kilobytes) << 10)
 
 // Converts a value in megabytes (consisting of 1024 kilobytes each) to bytes.
 // Returns an integer value.
-#define DN_MEM_MB(megabytes) ((u64)(megabytes) << 20)
+#define DnMem_FromMB(megabytes) ((u64)(megabytes) << 20)
 
 // Converts a value in gigabytes (consisting of 1024 megabytes each) to bytes.
 // Returns an integer value.
-#define DN_MEM_GB(gigabytes) ((u64)(gigabytes) << 30)
+#define DnMem_FromGB(gigabytes) ((u64)(gigabytes) << 30)
 
 // Converts a value of bytes to kilobytes (consisting of 1024 bytes each).
 // Returns a floating-point value which may represent fraction of a kilobyte.
-#define DN_MEM_TO_KB(bytes) ((f64)(bytes) / (1ull << 10))
+#define DnMem_ToKB(bytes) ((f64)(bytes) / (1ull << 10))
 
 // Converts a value of bytes to megabytes (consisting of 1024 kilobytes each).
 // Returns a floating-point value which may represent fraction of a megabyte.
-#define DN_MEM_TO_MB(bytes) ((f64)(bytes) / (1ull << 20))
+#define DnMem_ToMB(bytes) ((f64)(bytes) / (1ull << 20))
 
 // Converts a value of bytes to gigabytes (consisting of 1024 megabytes each).
 // Returns a floating-point value which may represent fraction of a gigabyte.
-#define DN_MEM_TO_GB(bytes) ((f64)(bytes) / (1ull << 30))
-
-// Check whether given value is aligned to multiple of the specified size.
-// Assumes that the alignment is a power of 2. Can also be used with pointers.
-#define DN_MEM_IS_ALIGNED(size, alignment) ({ \
-    u64 _size = (u64)(size); \
-    u64 _alignment = (u64)(alignment); \
-    DN_ASSERT(DN_IS_POW2(_alignment)); \
-    (_size & (_alignment - 1)) == 0; \
-  })
-
-// Aligns the given size up to the nearest multiple of the specified alignment.
-// Assumes that the alignment is a power of 2. Can also be used with pointers.
-#define DN_MEM_ALIGN_UP(size, alignment) ({ \
-    u64 _size = (u64)(size); \
-    u64 _alignment = (u64)(alignment); \
-    DN_ASSERT(DN_IS_POW2(_alignment)); \
-    ((_size) + (_alignment - 1)) & ~(_alignment - 1); \
-  })
+#define DnMem_ToGB(bytes) ((f64)(bytes) / (1ull << 30))
 
 // == MEMORY CONSTANTS ====================================================== //
 
@@ -67,15 +48,15 @@ constexpr u64 DnMem_DefaultAlignment = alignof(max_align_t);
 // granularity as the multiply of range size. For commits you should use system
 // page size instead to not waste available commit space (backed by physical
 // memory and disk), which is usually smaller than this value.
-constexpr u64 DnMem_ReservationGranularity = DN_MEM_KB(64);
+constexpr u64 DnMem_ReservationGranularity = DnMem_FromKB(64);
 
 // Expected system memory page size in bytes that is used to align virtual
 // memory address reservations and commits. Determines the effective granularity
 // of memory page faults against physical memory.
-constexpr u64 DnMem_SystemPageSize = DN_MEM_KB(4);
+constexpr u64 DnMem_SystemPageSize = DnMem_FromKB(4);
 
 // Common threshold size for large allocations.
-constexpr u64 DnMem_LargeSizeThreshold = DN_MEM_KB(128);
+constexpr u64 DnMem_LargeSizeThreshold = DnMem_FromKB(128);
 
 // Debugging memory fill patterns.
 #if DN_MEM_PATTERNS_ENABLED
@@ -138,7 +119,7 @@ u64 DnMemVirtual_QuerySize(void* page);
 // == MEMORY ALLOCATION ====================================================== //
 
 // Shorthand macro for allocating memory from an allocator.
-#define DN_MEM_ALLOC(allocator, size, alignment) ({ \
+#define DnMem_Alloc(allocator, size, alignment) ({ \
     const DnMemAllocator* _allocator = allocator; \
     _allocator->alloc(_allocator, size, alignment); \
   })
@@ -149,28 +130,28 @@ u64 DnMemVirtual_QuerySize(void* page);
 // may have been shrunk or expanded in-place, or to a new memory block with
 // content copied into it if the existing one could not be resized. You should
 // always assume that pointers to the reallocated memory are invalidated.
-#define DN_MEM_REALLOC(allocator, allocation, size, alignment) ({ \
+#define DnMem_Realloc(allocator, allocation, size, alignment) ({ \
     const DnMemAllocator* _allocator = allocator; \
     _allocator->realloc(_allocator, allocation, size, alignment); \
   })
 
 // Shorthand macro for freeing memory from an allocator.
-#define DN_MEM_FREE(allocator, allocation) ({ \
+#define DnMem_Free(allocator, allocation) ({ \
     const DnMemAllocator* _allocator = allocator; \
     _allocator->free(_allocator, allocation); \
   })
 
 // Shorthand macro for allocating type instance from an allocator.
-#define DN_MEM_ALLOC_TYPE(allocator, type) \
-  DN_MEM_ALLOC(allocator, sizeof(type), alignof(type))
+#define DnMem_AllocType(allocator, type) \
+  DnMem_Alloc(allocator, sizeof(type), alignof(type))
 
 // Shorthand macro for allocating array of types from an allocator.
-#define DN_MEM_ALLOC_TYPES(allocator, type, count) \
-  DN_MEM_ALLOC(allocator, sizeof(type) * (count), alignof(type))
+#define DnMem_AllocTypes(allocator, type, count) \
+  DnMem_Alloc(allocator, sizeof(type) * (count), alignof(type))
 
 // Shorthand macro for reallocating array of types from an allocator.
-#define DN_MEM_REALLOC_TYPES(allocator, allocation, type, count) \
-  DN_MEM_REALLOC(allocator, allocation, sizeof(type) * (count), alignof(type))
+#define DnMem_ReallocTypes(allocator, allocation, type, count) \
+  DnMem_Realloc(allocator, allocation, sizeof(type) * (count), alignof(type))
 
 // == MEMORY ALLOCATOR ====================================================== //
 

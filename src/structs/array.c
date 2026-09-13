@@ -20,7 +20,7 @@ void DnArrayInternal_Init(const DnMemAllocator* allocator, DnArrayInternal* arra
   DN_ASSERT(allocator);
   DN_ASSERT(array);
 
-  *array->data = DN_MEM_ALLOC(allocator, initialCapacity * array->typeSize, array->typeAlignment);
+  *array->data = DnMem_Alloc(allocator, initialCapacity * array->typeSize, array->typeAlignment);
   *array->capacity = initialCapacity;
   *array->length = 0;
 }
@@ -29,7 +29,7 @@ void DnArrayInternal_Deinit(const DnMemAllocator* allocator, DnArrayInternal* ar
   DN_ASSERT(allocator);
   DN_ASSERT(array);
 
-  DN_MEM_FREE(allocator, *array->data);
+  DnMem_Free(allocator, *array->data);
   *array->data = nullptr;
   *array->capacity = 0;
   *array->length = 0;
@@ -40,7 +40,7 @@ void DnArrayInternal_Reserve(const DnMemAllocator* allocator, DnArrayInternal* a
   DN_ASSERT(array);
 
   if (*array->capacity < exactCapacity) {
-    *array->data = DN_MEM_REALLOC(allocator, *array->data, exactCapacity * array->typeSize, array->typeAlignment);
+    *array->data = DnMem_Realloc(allocator, *array->data, exactCapacity * array->typeSize, array->typeAlignment);
     *array->capacity = exactCapacity;
   }
 }
