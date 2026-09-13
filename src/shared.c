@@ -57,20 +57,20 @@ void DnAssert_Internal(const char* expression, const char* file, u32 line) {
 
 // == POSITIONAL INDEXING =================================================== //
 
-void DnRange_ToIndex(i64* i, u64 length) {
+void DnRange_ToIndex(i32* i, u32 length) {
   DN_ASSERT(i != nullptr);
-  DN_ASSERT(length <= INT64_MAX);
-  *i = *i <= 0 ? *i + (i64)length : *i - 1;
-  DN_ASSERT(*i >= 0 && *i <= (i64)length);
+  DN_ASSERT(length <= INT32_MAX);
+  *i = *i <= 0 ? *i + (i32)length : *i - 1;
+  DN_ASSERT(*i >= 0 && *i < (i32)length);
 }
 
-void DnRange_FromIndex(i64* i) {
+void DnRange_FromIndex(i32* i) {
   DN_ASSERT(i != nullptr);
-  DN_ASSERT(*i <= INT64_MAX);
+  DN_ASSERT(*i <= INT32_MAX);
   *i = *i + 1;
 }
 
-void DnRange_ToIndices(DnRange* range, u64 length) {
+void DnRange_ToIndices(DnRange* range, u32 length) {
   DN_ASSERT(range != nullptr);
   DnRange_ToIndex(&range->start, length);
   DnRange_ToIndex(&range->end, length);
@@ -80,7 +80,7 @@ void DnRange_ToIndices(DnRange* range, u64 length) {
   }
 }
 
-u64 DnRange_GetLength(DnRange range, u64 length) {
+u32 DnRange_GetLength(DnRange range, u32 length) {
   DnRange_ToIndices(&range, length);
-  return (u64)(range.end - range.start);
+  return (u32)(range.end - range.start);
 }

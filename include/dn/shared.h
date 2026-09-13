@@ -148,26 +148,26 @@ typedef double f64;
 // DnStrView_Substr("DoanLib", DN_RANGE(-3, 8));
 // DnStrView_Substr("DoanLib", DN_RANGE(-3, 0));
 typedef struct DnRange {
-  i64 start;
-  i64 end;
+  i32 start;
+  i32 end;
 } DnRange;
 
 // Utility macro for shorter range struct creation.
 #define DN_RANGE(startPosition, endPosition) \
-  (DnRange){ .start = (i64)startPosition, .end = (i64)endPosition }
+  (DnRange){ .start = (i32)startPosition, .end = (i32)endPosition }
 
 // Utility macro for specifying full range.
 #define DN_RANGE_ALL DN_RANGE(1, 0)
 
 // Converts position to zero-based index.
-void DnRange_ToIndex(i64* i, u64 length);
+void DnRange_ToIndex(i32* i, u32 length);
 
 // Converts zero-based index to position.
-void DnRange_ToPosition(i64* i);
+void DnRange_ToPosition(i32* i);
 
 // Converts range struct to zero-based indices.
-void DnRange_ToIndices(DnRange* range, u64 length);
+void DnRange_ToIndices(DnRange* range, u32 length);
 
 // Returns length of a positional range struct.
 // Requires collection's length to calculate range's length.
-u64 DnRange_GetLength(DnRange range, u64 length);
+u32 DnRange_GetLength(DnRange range, u32 length);
