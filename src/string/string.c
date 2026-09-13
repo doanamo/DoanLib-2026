@@ -34,7 +34,7 @@ DnStr DnStr_TakeData(char* data, u32 size) {
 
   return (DnStr) {
     .data = data,
-    .capacity = size,
+    .capacity = size - 1,
     .length = size - 1
   };
 }
@@ -218,9 +218,9 @@ void DnStr_Map(DnStr* string, DnRange range, DnStrView from, DnStrView to) {
   DN_ASSERT(from.length == to.length);
 
   DnRange_ToIndices(&range, string->length);
-  for (i64 i = range.start; i < range.end; ++i) {
+  for (i32 i = range.start; i <= range.end; ++i) {
     char* character = &string->data[i];
-    for (i64 c = 0; c < (i64)from.length; ++c) {
+    for (i32 c = 0; c < (i32)from.length; ++c) {
       if (*character == from.data[c]) {
         *character = to.data[c];
         break;
