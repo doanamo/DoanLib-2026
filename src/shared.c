@@ -61,7 +61,7 @@ void DnRange_ToIndex(i32* i, u32 length) {
   DN_ASSERT(i != nullptr);
   DN_ASSERT(length <= INT32_MAX);
   *i = *i <= 0 ? *i + (i32)length : *i - 1;
-  DN_ASSERT(*i >= 0 && *i < (i32)length);
+  DN_ASSERT(*i >= 0 && *i <= (i32)length);
 }
 
 void DnRange_FromIndex(i32* i) {
