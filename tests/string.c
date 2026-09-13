@@ -46,34 +46,34 @@ void DnTest_StringViewMethods() {
 
 void DnTest_StringCreate() {
   DnStr empty = {};
-  DN_ASSERT(DnStr_IsEmpty(&empty));
-  DN_ASSERT(DnStr_IsValid(&empty));
+  DN_ASSERT(DnStr_IsEmpty(empty));
+  DN_ASSERT(DnStr_IsValid(empty));
 
   DnStr_Destroy(DnMem_DefaultAllocator(), &empty);
 
   DnStr string = DN_STR(DnMem_DefaultAllocator(), "DnLib");
-  DN_ASSERT(!DnStr_IsEmpty(&string));
-  DN_ASSERT(DnStr_IsValid(&string));
+  DN_ASSERT(!DnStr_IsEmpty(string));
+  DN_ASSERT(DnStr_IsValid(string));
   DN_ASSERT(string.data != nullptr);
   DN_ASSERT(string.capacity == 5);
   DN_ASSERT(string.length == 5);
 
-  DnStr clone = DnStr_Clone(DnMem_DefaultAllocator(), &string);
-  DN_ASSERT(!DnStr_IsEmpty(&clone));
-  DN_ASSERT(DnStr_IsValid(&clone));
+  DnStr clone = DnStr_FromStr(DnMem_DefaultAllocator(), string);
+  DN_ASSERT(!DnStr_IsEmpty(clone));
+  DN_ASSERT(DnStr_IsValid(clone));
   DN_ASSERT(clone.data != nullptr);
   DN_ASSERT(clone.capacity == 5);
   DN_ASSERT(clone.length == 5);
 
-  const char* cstring = DnStr_AsCStr(&string);
+  const char* cstring = DnStr_ToCStr(string);
   DN_ASSERT(cstring == string.data);
 
   DnStr_Destroy(DnMem_DefaultAllocator(), &string);
   DnStr_Destroy(DnMem_DefaultAllocator(), &clone);
 
   string = DnStr_FromView(DnMem_DefaultAllocator(), DN_STR_VIEW("DnLibrary"));
-  DN_ASSERT(!DnStr_IsEmpty(&string));
-  DN_ASSERT(DnStr_IsValid(&string));
+  DN_ASSERT(!DnStr_IsEmpty(string));
+  DN_ASSERT(DnStr_IsValid(string));
   DN_ASSERT(string.data != nullptr);
   DN_ASSERT(string.capacity == 9);
   DN_ASSERT(string.length == 9);
@@ -81,8 +81,8 @@ void DnTest_StringCreate() {
   DnStr_Destroy(DnMem_DefaultAllocator(), &string);
 
   string = DnStr_FromCStr(DnMem_DefaultAllocator(), "DnLibrary");
-  DN_ASSERT(!DnStr_IsEmpty(&string));
-  DN_ASSERT(DnStr_IsValid(&string));
+  DN_ASSERT(!DnStr_IsEmpty(string));
+  DN_ASSERT(DnStr_IsValid(string));
   DN_ASSERT(string.data != nullptr);
   DN_ASSERT(string.capacity == 9);
   DN_ASSERT(string.length == 9);
@@ -90,8 +90,8 @@ void DnTest_StringCreate() {
   DnStr_Destroy(DnMem_DefaultAllocator(), &string);
 
   string = DnStr_FromCStrLength(DnMem_DefaultAllocator(), "DnLibrary", 5);
-  DN_ASSERT(!DnStr_IsEmpty(&string));
-  DN_ASSERT(DnStr_IsValid(&string));
+  DN_ASSERT(!DnStr_IsEmpty(string));
+  DN_ASSERT(DnStr_IsValid(string));
   DN_ASSERT(string.data != nullptr);
   DN_ASSERT(string.capacity == 5);
   DN_ASSERT(string.length == 5);
@@ -105,15 +105,15 @@ void DnTest_StringMethods() {
   DN_ASSERT(string.capacity == 10);
 
   DnStr_Append(DnMem_DefaultAllocator(), &string, DN_STR_VIEW("Hello "));
-  DN_ASSERT(!DnStr_IsEmpty(&string));
-  DN_ASSERT(DnStr_IsValid(&string));
+  DN_ASSERT(!DnStr_IsEmpty(string));
+  DN_ASSERT(DnStr_IsValid(string));
   DN_ASSERT(string.data != nullptr);
   DN_ASSERT(string.capacity == 10);
   DN_ASSERT(string.length == 6);
 
   DnStr_Append(DnMem_DefaultAllocator(), &string, DN_STR_VIEW("world!"));
-  DN_ASSERT(!DnStr_IsEmpty(&string));
-  DN_ASSERT(DnStr_IsValid(&string));
+  DN_ASSERT(!DnStr_IsEmpty(string));
+  DN_ASSERT(DnStr_IsValid(string));
   DN_ASSERT(string.data != nullptr);
   DN_ASSERT(string.capacity >= 12);
   DN_ASSERT(string.length == 12);
@@ -121,16 +121,16 @@ void DnTest_StringMethods() {
   // TODO: Fix crashing DnStr_Concat() because of missing argument count.
 
   DnStr_Map(&string, DN_RANGE_ALL, DN_STR_VIEW("Helowrd!"), DN_STR_VIEW("Fletohr?"));
-  DN_ASSERT(DnStr_Compare(DnStr_AsView(&string), DN_STR_VIEW("Fleet other?")));
-  DN_ASSERT(!DnStr_IsEmpty(&string));
-  DN_ASSERT(DnStr_IsValid(&string));
+  DN_ASSERT(DnStr_Compare(DnStr_ToView(string), DN_STR_VIEW("Fleet other?")));
+  DN_ASSERT(!DnStr_IsEmpty(string));
+  DN_ASSERT(DnStr_IsValid(string));
   DN_ASSERT(string.data != nullptr);
   DN_ASSERT(string.capacity >= 12);
   DN_ASSERT(string.length == 12);
 
   DnStr_Clear(&string);
-  DN_ASSERT(DnStr_IsEmpty(&string));
-  DN_ASSERT(DnStr_IsValid(&string));
+  DN_ASSERT(DnStr_IsEmpty(string));
+  DN_ASSERT(DnStr_IsValid(string));
   DN_ASSERT(string.length == 0);
 
   DnStr_Destroy(DnMem_DefaultAllocator(), &string);

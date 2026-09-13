@@ -10,7 +10,7 @@ void DnTest_UtilityReadTextFile() {
 
   bool result = DnUtil_ReadTextFile(DnMem_DefaultAllocator(), filePath, &fileText);
   DN_ASSERT(result);
-  DN_ASSERT(DnStr_Compare(DnStr_AsView(&fileText), DN_STR_VIEW("DnLib")));
+  DN_ASSERT(DnStr_Compare(DnStr_ToView(fileText), DN_STR_VIEW("DnLib")));
 
   DnStr_Destroy(DnMem_DefaultAllocator(), &fileText);
 }

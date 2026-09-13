@@ -3,8 +3,6 @@
 #include "shared.h"
 #include "memory.h"
 
-// #todo: Make functions accept DnStr/View by value when not modified.
-
 // == STRING MACROS ========================================================= //
 
 // Printf format string for string view and its size.
@@ -41,18 +39,18 @@ DnStrView DnStrView_FromCStr(const char* string);
 // Create a string view from memory and known length.
 DnStrView DnStrView_FromCStrLength(const char* string, u64 length);
 
-// Checks whether string view is empty.
-bool DnStrView_IsEmpty(DnStrView view);
-
-// Checks whether string is valid. Used for debug assertions.
-bool DnStrView_IsValid(DnStrView view);
-
 // Converts string view to a null-terminated C string. This will always allocate
 // memory for returned result, so it must be freed by the caller, even if the
 // string view is empty or already null terminated. This is done to avoid
 // ambiguity regarding ownership of the returned memory. Use temporary
 // allocator when possible to make temporary conversions to C string fast.
 char* DnStrView_ToCStr(const DnMemAllocator* allocator, DnStrView view);
+
+// Checks whether string view is empty.
+bool DnStrView_IsEmpty(DnStrView view);
+
+// Checks whether string is valid. Used for debug assertions.
+bool DnStrView_IsValid(DnStrView view);
 
 // == STRING VIEW CONSTANTS ================================================= //
 
@@ -96,7 +94,8 @@ i64 DnStr_FindReverse(DnStrView view, DnStrView occurrence);
 // == STRING STRUCT ========================================================= //
 
 // Mutable string struct with resizable memory buffer that is always
-// null-terminated.
+// null-terminated. String always makes a copy of the data it is created from,
+// so it must be destroyed with DnStr_Destroy() to free memory.
 typedef struct DnStr {
   char* data;
   u64 capacity;
@@ -110,18 +109,19 @@ DnStr DnStr_Create(const DnMemAllocator* allocator, u64 capacity);
 // Destroys a string and frees its memory.
 void DnStr_Destroy(const DnMemAllocator* allocator, DnStr* string);
 
-// Creates a string copy from another string. Must be destroyed with
-// DnStr_Destroy() to free memory.
-DnStr DnStr_Clone(const DnMemAllocator* allocator, const DnStr* string);
-
-// Creates a string by owning existing memory. Data pointer must include a null
-// terminator and the size must match the actual capacity of the memory block.
-// Must be destroyed with DnStr_Destroy() to free memory.
-DnStr DnStr_Own(char* data, u64 size);
+// Creates a string by taking ownership of existing memory. Data pointer must
+// include a null terminator. Must be destroyed with DnStr_Destroy() to free
+// memory. Capacity is initially assumed to be equal to size, but does not need
+// to be provided since reallocation calls with lower actual capacity are valid.
+DnStr DnStr_TakeData(char* data, u64 size);
 
 // Creates a string copy from a string view. Must be destroyed with
 // DnStr_Destroy() to free memory.
 DnStr DnStr_FromView(const DnMemAllocator* allocator, DnStrView view);
+
+// Creates a string copy from another string. Must be destroyed with
+// DnStr_Destroy() to free memory.
+DnStr DnStr_FromStr(const DnMemAllocator* allocator, DnStr string);
 
 // Creates a string copy from a null-terminated C string. Must be destroyed with
 // DnStr_Destroy() to free memory.
@@ -131,21 +131,21 @@ DnStr DnStr_FromCStr(const DnMemAllocator* allocator, const char* string);
 // DnStr_Destroy() to free memory.
 DnStr DnStr_FromCStrLength(const DnMemAllocator* allocator, const char* string, u64 length);
 
-// Checks whether string is owning memory.
-bool DnStr_IsOwning(const DnStr* string);
-
-// Checks whether string is empty.
-bool DnStr_IsEmpty(const DnStr* string);
-
-// Checks whether string is valid. Used for debug assertions.
-bool DnStr_IsValid(const DnStr* string);
-
 // Returns string view of a string.
-DnStrView DnStr_AsView(const DnStr* string);
+DnStrView DnStr_ToView(DnStr string);
 
 // Returns null-terminated character buffer of a string. This function does not
 // allocate since string buffer is internally always null-terminated.
-const char* DnStr_AsCStr(const DnStr* string);
+const char* DnStr_ToCStr(DnStr string);
+
+// Checks whether string contains allocated memory that needs to be freed.
+bool DnStr_IsAllocated(DnStr string);
+
+// Checks whether string is empty.
+bool DnStr_IsEmpty(DnStr string);
+
+// Checks whether string is valid. Used for debug assertions.
+bool DnStr_IsValid(DnStr string);
 
 // == STRING METHODS ======================================================== //
 

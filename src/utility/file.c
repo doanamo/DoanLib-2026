@@ -71,8 +71,9 @@ bool DnUtil_ReadTextFile(const DnMemAllocator* allocator, DnStrView path, DnStr*
     return false;
   }
 
-  DN_ASSERT(!DnStr_IsOwning(string));
-  *string = DnStr_Own((char*)data, size);
+  DN_ASSERT(!DnStr_IsAllocated(*string));
+  *string = DnStr_TakeData((char*)data, size);
+
   return true;
 }
 
@@ -88,5 +89,6 @@ bool DnUtil_ReadBinaryFile(const DnMemAllocator* allocator, DnStrView path, DnAr
 
   DN_ASSERT(!DnArray_IsOwning(array));
   *array = DnArray_Own(u8, data, size);
+
   return true;
 }

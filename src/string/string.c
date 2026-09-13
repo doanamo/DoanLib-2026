@@ -25,24 +25,7 @@ void DnStr_Destroy(const DnMemAllocator* allocator, DnStr* string) {
   DN_MEM_FREE(allocator, string->data);
 }
 
-DnStr DnStr_Clone(const DnMemAllocator* allocator, const DnStr* string) {
-  DN_ASSERT(allocator != nullptr);
-  DN_ASSERT(string != nullptr);
-
-  if (string->data == nullptr)
-    return (DnStr){};
-
-  char* data = DN_MEM_ALLOC_TYPES(allocator, char, string->length + 1);
-  memcpy(data, string->data, string->length + 1);
-
-  return (DnStr) {
-    .data = data,
-    .capacity = string->length,
-    .length = string->length
-  };
-}
-
-DnStr DnStr_Own(char* data, u64 size) {
+DnStr DnStr_TakeData(char* data, u64 size) {
   if (data == nullptr || size == 0)
     return (DnStr){};
 
@@ -71,6 +54,22 @@ DnStr DnStr_FromView(const DnMemAllocator* allocator, DnStrView view) {
     .data = data,
     .capacity = view.length,
     .length = view.length
+  };
+}
+
+DnStr DnStr_FromStr(const DnMemAllocator* allocator, DnStr string) {
+  DN_ASSERT(allocator != nullptr);
+
+  if (string.data == nullptr)
+    return (DnStr){};
+
+  char* data = DN_MEM_ALLOC_TYPES(allocator, char, string.length + 1);
+  memcpy(data, string.data, string.length + 1);
+
+  return (DnStr) {
+    .data = data,
+    .capacity = string.length,
+    .length = string.length
   };
 }
 
@@ -110,36 +109,35 @@ DnStr DnStr_FromCStrLength(const DnMemAllocator* allocator, const char* string, 
   };
 }
 
-bool DnStr_IsOwning(const DnStr* string) {
-  return string->data != nullptr;
-}
-
-bool DnStr_IsEmpty(const DnStr* string) {
-  return string->length == 0;
-}
-
-bool DnStr_IsValid(const DnStr* string) {
-  DN_ASSERT(string != nullptr);
-  DN_ASSERT(string->length <= INT64_MAX);
-  DN_ASSERT(string->capacity >= string->length);
-
-  if (string->data) {
-    return string->capacity >= 0;
-  }
-  else {
-    return string->capacity == 0 && string->length == 0;
-  }
-}
-
-DnStrView DnStr_AsView(const DnStr* string) {
+DnStrView DnStr_ToView(DnStr string) {
   return (DnStrView) {
-    .data = string->data,
-    .length = string->length
+    .data = string.data,
+    .length = string.length
   };
 }
 
-const char* DnStr_AsCStr(const DnStr* string) {
-  return string->data ? string->data : "";
+const char* DnStr_ToCStr(DnStr string) {
+  return string.data ? string.data : "";
+}
+
+bool DnStr_IsAllocated(DnStr string) {
+  return string.data != nullptr;
+}
+
+bool DnStr_IsEmpty(DnStr string) {
+  return string.length == 0;
+}
+
+bool DnStr_IsValid(DnStr string) {
+  DN_ASSERT(string.length <= INT64_MAX);
+  DN_ASSERT(string.capacity >= string.length);
+
+  if (string.data) {
+    return string.capacity >= 0;
+  }
+  else {
+    return string.capacity == 0 && string.length == 0;
+  }
 }
 
 // == STRING FUNCTIONS ====================================================== //

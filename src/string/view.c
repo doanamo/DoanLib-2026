@@ -29,16 +29,6 @@ DnStrView DnStrView_FromCStrLength(const char* string, u64 length) {
   };
 }
 
-bool DnStrView_IsEmpty(DnStrView view) {
-  DN_ASSERT(DnStrView_IsValid(view));
-  return view.length == 0;
-}
-
-bool DnStrView_IsValid(DnStrView view) {
-  DN_ASSERT(view.length <= INT64_MAX);
-  return view.data || view.length == 0;
-}
-
 char* DnStrView_ToCStr(const DnMemAllocator* allocator, DnStrView view) {
   DN_ASSERT(allocator != nullptr);
   DN_ASSERT(DnStrView_IsValid(view));
@@ -50,6 +40,16 @@ char* DnStrView_ToCStr(const DnMemAllocator* allocator, DnStrView view) {
 
   result[view.length] = '\0';
   return result;
+}
+
+bool DnStrView_IsEmpty(DnStrView view) {
+  DN_ASSERT(DnStrView_IsValid(view));
+  return view.length == 0;
+}
+
+bool DnStrView_IsValid(DnStrView view) {
+  DN_ASSERT(view.length <= INT64_MAX);
+  return view.data || view.length == 0;
 }
 
 // == STRING VIEW FUNCTIONS ================================================= //
