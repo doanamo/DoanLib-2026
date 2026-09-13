@@ -72,7 +72,7 @@ bool DnUtil_ReadTextFile(const DnMemAllocator* allocator, DnStrView path, DnStr*
   }
 
   DN_ASSERT(!DnStr_IsAllocated(*string));
-  *string = DnStr_TakeData((char*)data, size);
+  *string = DnStr_TakeData((char*)data, (u32)size);
 
   return true;
 }

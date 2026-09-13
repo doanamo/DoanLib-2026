@@ -3,7 +3,7 @@
 
 // == STRING STRUCT ========================================================= //
 
-DnStr DnStr_Create(const DnMemAllocator* allocator, u64 capacity) {
+DnStr DnStr_Create(const DnMemAllocator* allocator, u32 capacity) {
   DN_ASSERT(allocator != nullptr);
   DN_ASSERT(capacity != 0);
 
@@ -21,11 +21,11 @@ void DnStr_Destroy(const DnMemAllocator* allocator, DnStr* string) {
   DN_ASSERT(allocator != nullptr);
   DN_ASSERT(string != nullptr);
 
-  DN_ASSERT(DnStr_IsValid(string));
+  DN_ASSERT(DnStr_IsValid(*string));
   DN_MEM_FREE(allocator, string->data);
 }
 
-DnStr DnStr_TakeData(char* data, u64 size) {
+DnStr DnStr_TakeData(char* data, u32 size) {
   if (data == nullptr || size == 0)
     return (DnStr){};
 
@@ -77,7 +77,7 @@ DnStr DnStr_FromCStr(const DnMemAllocator* allocator, const char* string) {
   DN_ASSERT(allocator != nullptr);
   DN_ASSERT(string != nullptr);
 
-  u64 length = strlen(string);
+  u32 length = (u32)strlen(string);
   if (length == 0)
     return (DnStr){};
   
@@ -91,7 +91,7 @@ DnStr DnStr_FromCStr(const DnMemAllocator* allocator, const char* string) {
   };
 }
 
-DnStr DnStr_FromCStrLength(const DnMemAllocator* allocator, const char* string, u64 length) {
+DnStr DnStr_FromCStrLength(const DnMemAllocator* allocator, const char* string, u32 length) {
   DN_ASSERT(allocator != nullptr);
   DN_ASSERT(string != nullptr);
 
@@ -129,7 +129,7 @@ bool DnStr_IsEmpty(DnStr string) {
 }
 
 bool DnStr_IsValid(DnStr string) {
-  DN_ASSERT(string.length <= INT64_MAX);
+  DN_ASSERT(string.length < UINT32_MAX);
   DN_ASSERT(string.capacity >= string.length);
 
   if (string.data) {
@@ -142,9 +142,9 @@ bool DnStr_IsValid(DnStr string) {
 
 // == STRING FUNCTIONS ====================================================== //
 
-void DnStr_Reserve(const DnMemAllocator* allocator, DnStr* string, u64 capacity) {
+void DnStr_Reserve(const DnMemAllocator* allocator, DnStr* string, u32 capacity) {
   DN_ASSERT(allocator != nullptr);
-  DN_ASSERT(DnStr_IsValid(string));
+  DN_ASSERT(DnStr_IsValid(*string));
 
   if (capacity > string->capacity) {
     string->data = DN_MEM_REALLOC_TYPES(allocator, string->data, char, capacity + 1);
@@ -153,7 +153,7 @@ void DnStr_Reserve(const DnMemAllocator* allocator, DnStr* string, u64 capacity)
 }
 
 void DnStr_Clear(DnStr* string) {
-  DN_ASSERT(DnStr_IsValid(string));
+  DN_ASSERT(DnStr_IsValid(*string));
 
   if (string->data) {
     string->data[0] = '\0';
@@ -163,9 +163,9 @@ void DnStr_Clear(DnStr* string) {
 
 void DnStr_Append(const DnMemAllocator* allocator, DnStr* string, DnStrView view) {
   DN_ASSERT(allocator != nullptr);
-  DN_ASSERT(DnStr_IsValid(string));
+  DN_ASSERT(DnStr_IsValid(*string));
 
-  u64 newLength = string->length + view.length;
+  u32 newLength = string->length + view.length;
   DnStr_Reserve(allocator, string, newLength);
 
   memcpy(string->data + string->length, view.data, view.length);
@@ -175,9 +175,9 @@ void DnStr_Append(const DnMemAllocator* allocator, DnStr* string, DnStrView view
 
 void DnStr_Concat(const DnMemAllocator* allocator, DnStr* string, ...) {
   DN_ASSERT(allocator != nullptr);
-  DN_ASSERT(DnStr_IsValid(string));
+  DN_ASSERT(DnStr_IsValid(*string));
   
-  u64 length = 0;
+  u32 length = 0;
 
   va_list args;
   va_start(args, string);

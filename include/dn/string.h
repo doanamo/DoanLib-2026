@@ -30,14 +30,14 @@
 // required to be null terminated) and length integer.
 typedef struct DnStrView {
   const char* data;
-  u64 length;
+  u32 length;
 } DnStrView;
 
 // Create a string view from a null-terminated C string.
 DnStrView DnStrView_FromCStr(const char* string);
 
 // Create a string view from memory and known length.
-DnStrView DnStrView_FromCStrLength(const char* string, u64 length);
+DnStrView DnStrView_FromCStrLength(const char* string, u32 length);
 
 // Converts string view to a null-terminated C string. This will always allocate
 // memory for returned result, so it must be freed by the caller, even if the
@@ -98,13 +98,13 @@ i64 DnStr_FindReverse(DnStrView view, DnStrView occurrence);
 // so it must be destroyed with DnStr_Destroy() to free memory.
 typedef struct DnStr {
   char* data;
-  u64 capacity;
-  u64 length;
+  u32 capacity;
+  u32 length;
 } DnStr;
 
 // Creates an empty string with specified capacity. Must be destroyed with
 // DnStr_Destroy() to free memory.
-DnStr DnStr_Create(const DnMemAllocator* allocator, u64 capacity);
+DnStr DnStr_Create(const DnMemAllocator* allocator, u32 capacity);
 
 // Destroys a string and frees its memory.
 void DnStr_Destroy(const DnMemAllocator* allocator, DnStr* string);
@@ -113,7 +113,7 @@ void DnStr_Destroy(const DnMemAllocator* allocator, DnStr* string);
 // include a null terminator. Must be destroyed with DnStr_Destroy() to free
 // memory. Capacity is initially assumed to be equal to size, but does not need
 // to be provided since reallocation calls with lower actual capacity are valid.
-DnStr DnStr_TakeData(char* data, u64 size);
+DnStr DnStr_TakeData(char* data, u32 size);
 
 // Creates a string copy from a string view. Must be destroyed with
 // DnStr_Destroy() to free memory.
@@ -129,7 +129,7 @@ DnStr DnStr_FromCStr(const DnMemAllocator* allocator, const char* string);
 
 // Creates a string from memory and known length. Must be destroyed with
 // DnStr_Destroy() to free memory.
-DnStr DnStr_FromCStrLength(const DnMemAllocator* allocator, const char* string, u64 length);
+DnStr DnStr_FromCStrLength(const DnMemAllocator* allocator, const char* string, u32 length);
 
 // Returns string view of a string.
 DnStrView DnStr_ToView(DnStr string);
@@ -151,7 +151,7 @@ bool DnStr_IsValid(DnStr string);
 
 // Ensures string capacity for specified length. Once string own memory in
 // results of this call, it needs to be freed with DnStr_Destroy() when done.
-void DnStr_Reserve(const DnMemAllocator* allocator, DnStr* string, u64 capacity);
+void DnStr_Reserve(const DnMemAllocator* allocator, DnStr* string, u32 capacity);
 
 // Clears string content without freeing memory.
 void DnStr_Clear(DnStr* string);

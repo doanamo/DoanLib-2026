@@ -17,11 +17,11 @@ const DnStrView DnStrView_LowerCase = DN_STR_VIEW("abcdefghijklmnopqrstuvwxyz");
 DnStrView DnStrView_FromCStr(const char* string) {
   return (DnStrView) {
     .data = string,
-    .length = strlen(string),
+    .length = (u32)strlen(string),
   };
 }
 
-DnStrView DnStrView_FromCStrLength(const char* string, u64 length) {
+DnStrView DnStrView_FromCStrLength(const char* string, u32 length) {
   DN_ASSERT(string || length == 0);
   return (DnStrView) {
     .data = string,
@@ -48,7 +48,7 @@ bool DnStrView_IsEmpty(DnStrView view) {
 }
 
 bool DnStrView_IsValid(DnStrView view) {
-  DN_ASSERT(view.length <= INT64_MAX);
+  DN_ASSERT(view.length < UINT32_MAX);
   return view.data || view.length == 0;
 }
 
@@ -60,7 +60,7 @@ DnStrView DnStr_SubStr(DnStrView view, DnRange range) {
 
   return (DnStrView) {
     .data = view.data + range.start,
-    .length = (u64)(range.end - range.start),
+    .length = (u32)(range.end - range.start),
   };
 }
 
