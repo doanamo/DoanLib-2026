@@ -44,6 +44,7 @@ function(dn_target_setup TARGET)
     -Wall
     -Wextra
     -Wconversion
+    -Wstrict-aliasing
 
     # Always produce debug symbols.
     -g
