@@ -7,7 +7,7 @@
 // == EXIT CODES ============================================================ //
 
 // List of known exit codes returned by the library.
-typedef enum DnExitCode : int {
+typedef enum DnExitCode {
   DnExitCode_Success = 0,
   DnExitCode_UnknownFailure = 1,
   DnExitCode_LibInitFailure = 2,
@@ -22,7 +22,7 @@ typedef enum DnExitCode : int {
 // and for aid in correctness of initialization and deinitialization.
 #define DN_DEFINE_MAIN_ENTRY() \
   int main(int argc, char* argv[]) { \
-    return DnMainWrapper(argc, argv); \
+    return (int)DnMainWrapper(argc, argv); \
   } \
   DnExitCode DnMain()
 
