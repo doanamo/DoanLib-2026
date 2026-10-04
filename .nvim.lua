@@ -2,14 +2,14 @@ local project_dir = vim.fs.root(0, ".nvim.lua") or vim.fn.getcwd()
 
 -- Project Targets
 
-local presets = { "debug", "develop", "release" }
-local preset = "debug"
+local configs = { "debug", "develop", "release" }
+local config = "debug"
 
 local targets = { "DoanExample", "DoanTests" }
 local target = "DoanExample"
 
 local function target_path()
-  return project_dir .. "/build/" .. preset .. "/" .. target
+  return project_dir .. "/build/" .. config .. "/" .. target
 end
 
 -- Project Utilities
@@ -28,6 +28,19 @@ local function terminal(command)
   vim.cmd("startinsert")
 end
 
+local function update_config_symlink()
+  local build_dir = project_dir .. "/build/" .. config
+  local source_link = build_dir .. "/compile_commands.json"
+  local target_link = project_dir .. "/compile_commands.json"
+
+  if vim.fn.filereadable(source_link) ~= 1 then
+    return
+  end
+
+  vim.fn.delete(target_link)
+  vim.fn.system({ "ln", "-s", source_link, target_link })
+end
+
 -- Keyboard Bindings
 
 local MiniClue = require("mini.clue")
@@ -36,11 +49,13 @@ vim.list_extend(MiniClue.config.clues, {
 })
 
 vim.keymap.set("n", "<Leader>pc", function()
-  terminal({ "cmake", "--preset", preset })
+  terminal({ "cmake", "--preset", config })
+  update_config_symlink()
 end, { desc = "CMake: Configure" })
 
 vim.keymap.set("n", "<Leader>pb", function()
-  terminal({ "cmake", "--build", "--preset", preset })
+  terminal({ "cmake", "--build", "--preset", config })
+  update_config_symlink()
 end, { desc = "CMake: Build" })
 
 vim.keymap.set("n", "<Leader>pr", function()
@@ -52,14 +67,14 @@ vim.keymap.set("n", "<Leader>pd", function()
 end, { desc = "CMake: Debug" })
 
 vim.keymap.set("n", "<Leader>ps", function()
-  vim.ui.select(presets, { prompt = "CMake Preset:" },
+  vim.ui.select(configs, { prompt = "CMake Config:" },
     function(choice)
       if choice then
-        preset = choice
-        vim.notify("CMake Preset: " .. preset)
+        config = choice
+        update_config_symlink()
       end
     end)
-end, { desc = "CMake: Preset" })
+end, { desc = "CMake: Config" })
 
 vim.keymap.set("n", "<leader>pt", function()
   vim.ui.select(targets, { target = "CMake Target:" },
@@ -70,3 +85,7 @@ vim.keymap.set("n", "<leader>pt", function()
       end
     end)
 end, { desc = "CMake: Target" })
+
+-- Auto Commands
+
+update_config_symlink()
