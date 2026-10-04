@@ -25,6 +25,14 @@ local function terminal(command)
     return
   end
 
+  vim.api.nvim_create_autocmd("TermClose", {
+    buffer = buffer,
+    once = true,
+    callback = function()
+      vim.cmd("stopinsert")
+    end,
+  })
+
   vim.cmd("startinsert")
 end
 
