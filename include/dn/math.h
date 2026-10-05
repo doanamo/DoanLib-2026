@@ -3,7 +3,7 @@
 #include "shared.h"
 #include <math.h>
 
-// == MATH MACROS =========================================================== //
+// ──── MATH MACROS ───────────────────────────────────────────────────────── //
 
 // Returns the minimum of two values.
 #define DnMin(a, b) ({ \
@@ -54,7 +54,7 @@
     ((_size) + (_alignment - 1)) & ~(_alignment - 1); \
   })
 
-// == MATH VECTORS ========================================================== //
+// ──── MATH VECTORS ──────────────────────────────────────────────────────── //
 
 // Struct representing two-dimensional vectors with float components.
 typedef struct DnVec2f {
@@ -175,7 +175,7 @@ typedef struct DnVec4u {
   };
 } DnVec4u;
 
-// == MATHS COLORS ========================================================== //
+// ──── MATHS COLORS ──────────────────────────────────────────────────────── //
 
 // Struct representing colors with four byte components.
 typedef struct DnColor {

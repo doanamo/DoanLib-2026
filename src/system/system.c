@@ -2,7 +2,7 @@
 #include <winerror.h>
 #include <winnt.h>
 
-// == WINDOWS SPECIFIC FUNCTIONS ============================================ //
+// ──── WINDOWS SPECIFIC FUNCTIONS ────────────────────────────────────────── //
 
 #if DN_PLATFORM_WINDOWS
 

@@ -4,7 +4,7 @@
 #include "dn/system.h"
 #include "dn/main.h"
 
-// == APPLICATION METHODS =================================================== //
+// ──── APPLICATION METHODS ───────────────────────────────────────────────── //
 
 static void DnApp_ResizeCallback(i32 width, i32 height, void* userdata) {
   DnApp* app = (DnApp*)userdata;
@@ -86,7 +86,7 @@ static void DnApp_Deinit(DnApp* app) {
   }
 }
 
-// == APPLICATION LOOP ====================================================== //
+// ──── APPLICATION LOOP ──────────────────────────────────────────────────── //
 
 int DnApp_Run(DnApp* app, const DnAppConfig* config) {
   DN_ASSERT(app);

@@ -1,6 +1,6 @@
 #include "dn/memory.h"
 
-// == MEMORY INITIALIZATION ================================================= //
+// ──── MEMORY INITIALIZATION ─────────────────────────────────────────────── //
 
 bool DnMemVirtual_Init();
 void DnMemVirtual_Deinit();

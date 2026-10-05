@@ -1,6 +1,6 @@
 #pragma once
 
-// == MAIN ENTRY INTERNAL =================================================== //
+// ──── MAIN ENTRY INTERNAL ───────────────────────────────────────────────── //
 
 typedef enum DnExitCode DnExitCode;
 

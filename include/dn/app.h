@@ -2,7 +2,7 @@
 
 #include "string.h"
 
-// == APPLICATION =========================================================== //
+// ──── APPLICATION ───────────────────────────────────────────────────────── //
 
 typedef struct DnSysWindow DnSysWindow;
 

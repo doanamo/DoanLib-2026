@@ -1,7 +1,7 @@
 #include "dn/memory.h"
 #include "dn/system.h"
 
-// == WINDOW STRUCT ========================================================= //
+// ──── WINDOW STRUCT ─────────────────────────────────────────────────────── //
 
 typedef struct DnSysWindow {
   HWND handle;
@@ -18,7 +18,7 @@ typedef struct DnSysWindow {
   void* closeUserdata;
 } DnSysWindow;
 
-// == WINDOW PROCEDURE ====================================================== //
+// ──── WINDOW PROCEDURE ──────────────────────────────────────────────────── //
 
 static void DnSysWindow_UpdateSize(DnSysWindow* window) {
   DN_ASSERT(window);
@@ -91,7 +91,7 @@ void DnSysWindow_ProcessMessages(DnSysWindow* window) {
   }
 }
 
-// == WINDOW CREATION ======================================================= //
+// ──── WINDOW CREATION ───────────────────────────────────────────────────── //
 
 DnSysWindow* DnSysWindow_Create() {
   DN_LOG_INFO("Creating system window");
@@ -173,7 +173,7 @@ void DnSysWindow_Destroy(DnSysWindow* window) {
   DnMem_Free(DnMem_DefaultAllocator(), window);
 }
 
-// == WINDOW PRESENT ======================================================== //
+// ──── WINDOW PRESENT ────────────────────────────────────────────────────── //
 
 void DnSysWindow_Present(DnSysWindow* window, const u32* pixels, i32 width, i32 height) {
   DN_ASSERT(window->handle);
@@ -200,7 +200,7 @@ void DnSysWindow_Present(DnSysWindow* window, const u32* pixels, i32 width, i32 
   ReleaseDC(window->handle, deviceContext);
 }
 
-// == WINDOW SETTERS ======================================================== //
+// ──── WINDOW SETTERS ────────────────────────────────────────────────────── //
 
 void DnSysWindow_SetTitle(DnSysWindow* window, DnStrView title) {
   DN_ASSERT(window->handle);
@@ -249,7 +249,7 @@ void DnSysWindow_SetCloseCallback(DnSysWindow* window, DnSysWindowCloseCallback 
   window->closeUserdata = userdata;
 }
 
-// == WINDOW GETTERS ======================================================== //
+// ──── WINDOW GETTERS ────────────────────────────────────────────────────── //
 
 bool DnSysWindow_IsClosing(DnSysWindow* window) {
   return window->closing;

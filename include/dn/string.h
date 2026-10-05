@@ -3,7 +3,7 @@
 #include "shared.h"
 #include "memory.h"
 
-// == STRING MACROS ========================================================= //
+// ──── STRING MACROS ─────────────────────────────────────────────────────── //
 
 // Printf format string for string view and its size.
 // #todo: Create a custom printf format for string views to replace this.
@@ -24,7 +24,7 @@
 // compile time. Must be destroyed with DnStr_Destroy() to free memory.
 #define DN_STR(allocator, text) DnStr_FromCStrLength(allocator, text, sizeof(text) - 1)
 
-// == STRING VIEW STRUCT ==================================================== //
+// ──── STRING VIEW STRUCT ────────────────────────────────────────────────── //
 
 // Immutable string view struct represented as pointer to memory (which is not
 // required to be null terminated) and length integer.
@@ -52,7 +52,7 @@ bool DnStrView_IsEmpty(DnStrView view);
 // Checks whether string is valid. Used for debug assertions.
 bool DnStrView_IsValid(DnStrView view);
 
-// == STRING VIEW CONSTANTS ================================================= //
+// ──── STRING VIEW CONSTANTS ─────────────────────────────────────────────── //
 
 // Empty string view.
 extern const DnStrView DnStrView_Empty;
@@ -75,7 +75,7 @@ extern const DnStrView DnStrView_UpperCase;
 // String view consisting of lower case letters.
 extern const DnStrView DnStrView_LowerCase;
 
-// == STRING VIEW METHODS =================================================== //
+// ──── STRING VIEW METHODS ───────────────────────────────────────────────── //
 
 // Returns substring of a string view.
 DnStrView DnStr_SubStr(DnStrView view, DnRange range);
@@ -91,7 +91,7 @@ i64 DnStr_Find(DnStrView view, DnStrView occurrence);
 // positive integer for position if found, zero if not found.
 i64 DnStr_FindReverse(DnStrView view, DnStrView occurrence);
 
-// == STRING STRUCT ========================================================= //
+// ──── STRING STRUCT ─────────────────────────────────────────────────────── //
 
 // Mutable string struct with resizable memory buffer that is always
 // null-terminated. String always makes a copy of the data it is created from,
@@ -147,7 +147,7 @@ bool DnStr_IsEmpty(DnStr string);
 // Checks whether string is valid. Used for debug assertions.
 bool DnStr_IsValid(DnStr string);
 
-// == STRING METHODS ======================================================== //
+// ──── STRING METHODS ────────────────────────────────────────────────────── //
 
 // Ensures string capacity for specified length. Once string own memory in
 // results of this call, it needs to be freed with DnStr_Destroy() when done.

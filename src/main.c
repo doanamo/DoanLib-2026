@@ -1,7 +1,7 @@
 #include "dn/main.h"
 #include "dn/memory.h"
 
-// == MAIN ENTRY ============================================================ //
+// ──── MAIN ENTRY ────────────────────────────────────────────────────────── //
 
 static DnCmdLine g_commandLine = {};
 
@@ -27,7 +27,7 @@ error:
   return result;
 }
 
-// == LIBRARY INITIALIZATION ================================================ //
+// ──── LIBRARY INITIALIZATION ────────────────────────────────────────────── //
 
 bool DnLib_Init() {
   if (!DnMem_Init()) {
@@ -41,7 +41,7 @@ void DnLib_Deinit() {
   DnMem_Deinit();
 }
 
-// == COMMAND LINE ========================================================== //
+// ──── COMMAND LINE ──────────────────────────────────────────────────────── //
 
 DnCmdLine* DnCmdLine_GetMain() {
   return &g_commandLine;
@@ -49,7 +49,7 @@ DnCmdLine* DnCmdLine_GetMain() {
 
 bool DnCmdLine_InitFromMain(DnCmdLine* commandLine, int argc, char* argv[]) {
   DN_ASSERT(commandLine != nullptr);
-  
+
   if (argc <= 0 || argv == nullptr) {
     return false;
   }

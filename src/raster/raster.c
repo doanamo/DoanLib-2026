@@ -2,7 +2,7 @@
 #include "dn/memory.h"
 #include <math.h>
 
-// == RASTERIZATION TEXTURE ================================================= //
+// ──── RASTERIZATION TEXTURE ─────────────────────────────────────────────── //
 
 bool DnRasterTexture_Init(DnRasterTexture* texture, i32 width, i32 height) {
   DN_ASSERT(texture);

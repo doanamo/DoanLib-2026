@@ -3,7 +3,7 @@
 #include "dn/utility.h"
 #include <stdio.h>
 
-// == FILE UTILITY ========================================================== //
+// ──── FILE UTILITY ──────────────────────────────────────────────────────── //
 
 bool DnUtil_ReadFileInternal(const DnMemAllocator* allocator, DnStrView path, u8** data, u64* size, bool nullTerminate) {
   DN_ASSERT(allocator);

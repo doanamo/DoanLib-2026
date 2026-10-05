@@ -6,7 +6,7 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
-// == SYSTEM WINDOW ========================================================= //
+// ──── SYSTEM WINDOW ─────────────────────────────────────────────────────── //
 
 // Opaque handle for system window.
 typedef struct DnSysWindow DnSysWindow;
@@ -57,7 +57,7 @@ i32 DnSysWindow_GetHeight(DnSysWindow* window);
 // Returns Win32 handle of the window.
 HWND DnSysWindow_GetHandle(DnSysWindow* window);
 
-// == PLATFORM SPECIFIC ===================================================== //
+// ──── PLATFORM SPECIFIC ─────────────────────────────────────────────────── //
 
 #if DN_PLATFORM_WINDOWS
   // Logs the last error from the Windows API if an error has occurred. Does not

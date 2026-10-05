@@ -1,6 +1,6 @@
 #include "dn/memory.h"
 
-// == TEMPORARY MEMORY ====================================================== //
+// ──── TEMPORARY MEMORY ──────────────────────────────────────────────────── //
 
 static DnMemArena* g_dnMemArenaTemp;
 
@@ -30,7 +30,7 @@ const DnMemAllocator* DnMem_TempAllocator() {
   return DnMemArena_GetAllocator(g_dnMemArenaTemp);
 }
 
-// == TEMPORARY MEMORY SCOPE ================================================ //
+// ──── TEMPORARY MEMORY SCOPE ────────────────────────────────────────────── //
 
 DnMemTempScope DnMemTemp_PushScope() {
   DN_ASSERT(g_dnMemArenaTemp);

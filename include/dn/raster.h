@@ -3,7 +3,7 @@
 #include "shared.h"
 #include "math.h"
 
-// == RASTERIZATION TEXTURE ================================================= //
+// ──── RASTERIZATION TEXTURE ─────────────────────────────────────────────── //
 
 // Struct representing 2D texture onto which rasterization can be performed.
 typedef struct DnRasterTexture {
@@ -24,7 +24,7 @@ void DnRasterTexture_Clear(DnRasterTexture* texture, DnColor color);
 // Sets pixel on raster texture.
 void DnRasterTexture_Set(DnRasterTexture* texture, i32 x, i32 y, DnColor color);
 
-// == RASTERIZATION SHAPES ================================================== //
+// ──── RASTERIZATION SHAPES ──────────────────────────────────────────────── //
 
 void DnRaster_Point(DnRasterTexture* texture, DnVec2i position, DnColor color);
 void DnRaster_Line(DnRasterTexture* texture, DnVec2i start, DnVec2i end, DnColor color);
