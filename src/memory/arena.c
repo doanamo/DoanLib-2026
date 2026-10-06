@@ -258,6 +258,7 @@ void DnMemArena_Destroy(DnMemArena* arena) {
 // ──── MEMORY ARENA SCOPE ────────────────────────────────────────────────── //
 
 typedef struct DnMemArenaScopeOpaque {
+  alignas(DnMem_DefaultAlignment)
   DnMemArena* arena;
   DnMemArenaChunk* chunk;
   DnMemArenaChunk* chonk;
