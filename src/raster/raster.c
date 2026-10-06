@@ -1,6 +1,6 @@
 #include "dn/raster.h"
 #include "dn/memory.h"
-#include <math.h>
+#include <stdlib.h>
 
 // ──── RASTERIZATION TEXTURE ─────────────────────────────────────────────── //
 
