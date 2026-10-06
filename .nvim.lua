@@ -62,9 +62,13 @@ vim.keymap.set("n", "<Leader>pc", function()
 end, { desc = "CMake: Configure" })
 
 vim.keymap.set("n", "<Leader>pb", function()
-  terminal({ "cmake", "--build", "--preset", config })
+  terminal({ "cmake", "--build", "--preset", config, "--target", target})
   update_config_symlink()
 end, { desc = "CMake: Build" })
+
+vim.keymap.set("n", "<Leader>px", function()
+  terminal({ "cmake", "--build", "--preset", config, "--target", "clean" })
+end, { desc = "CMake: Clean" })
 
 vim.keymap.set("n", "<Leader>pr", function()
   terminal({ target_path() })
