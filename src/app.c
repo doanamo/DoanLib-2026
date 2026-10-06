@@ -88,7 +88,7 @@ static void DnApp_Deinit(DnApp* app) {
 
 // ──── APPLICATION LOOP ──────────────────────────────────────────────────── //
 
-int DnApp_Run(DnApp* app, const DnAppConfig* config) {
+DnExitCode DnApp_Run(DnApp* app, const DnAppConfig* config) {
   DN_ASSERT(app);
   DN_ASSERT(config);
 

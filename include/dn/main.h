@@ -26,7 +26,7 @@ typedef enum DnExitCode {
   } \
   DnExitCode DnMain()
 
-// ──── LIBRARY INITITIALIZATION ──────────────────────────────────────────── //
+// ──── LIBRARY INIT ──────────────────────────────────────────────────────── //
 
 // Initializes the library. Should be called before any other library functions
 // at the very beginning of main().

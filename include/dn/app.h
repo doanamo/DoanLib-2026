@@ -4,6 +4,7 @@
 
 // ──── APPLICATION ───────────────────────────────────────────────────────── //
 
+typedef enum DnExitCode DnExitCode;
 typedef struct DnSysWindow DnSysWindow;
 
 // Application configurations struct.
@@ -28,4 +29,4 @@ typedef struct DnApp {
 
 // Runs the application with the given configuration. Does not return until the
 // application exits. Returns the exit code.
-int DnApp_Run(DnApp* app, const DnAppConfig* config);
+DnExitCode DnApp_Run(DnApp* app, const DnAppConfig* config);
