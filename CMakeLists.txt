@@ -63,12 +63,13 @@ function(dn_target_setup TARGET)
     # Additional optimizations.
     $<$<CONFIG:Development>:-flto=thin>
     $<$<CONFIG:Release>:-flto=full>
-
-    # Keep standard main entry.
-    LINKER:/ENTRY:mainCRTStartup
   )
 
-  if (WIN32)
+  if (CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    target_compile_definitions(${TARGET} PRIVATE
+      DN_PLATFORM_LINUX=$<PLATFORM_ID:Linux>
+    )
+  elseif (CMAKE_SYSTEM_NAME STREQUAL "Windows")
     target_compile_definitions(${TARGET} PRIVATE
       DN_PLATFORM_WINDOWS=$<PLATFORM_ID:Windows>
       _CRT_SECURE_NO_WARNINGS
