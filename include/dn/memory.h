@@ -41,8 +41,7 @@
 // Default memory alignment in bytes for memory allocations, imposed by C
 // standard library for malloc, which must be not be smaller than the alignment
 // of the largest primitive scalar type available on the platform.
-constexpr u64 DnMem_DefaultAlignment = 16;
-static_assert(DnMem_DefaultAlignment >= alignof(max_align_t));
+constexpr u64 DnMem_DefaultAlignment = alignof(max_align_t);
 
 // Granularity of system virtual memory address reservations in bytes. If you
 // reserve and manage large ranges of memory, there is no reason not to use this
