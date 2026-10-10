@@ -2,7 +2,7 @@
 #include "dn/shared.h"
 #include "dn/math.h"
 
-// ──── MEMORY ARENA STRUCTS ──────────────────────────────────────────────── //
+// ==== MEMORY ARENA STRUCTS ================================================ //
 
 typedef struct DnMemArenaAllocation {
   u64 size;
@@ -32,7 +32,7 @@ typedef struct DnMemArena {
   DnMemArenaChunk* chonks;
 } DnMemArena;
 
-// ──── MEMORY ARENA CHUNK ────────────────────────────────────────────────── //
+// ==== MEMORY ARENA CHUNK ================================================== //
 
 static u64 DnMemArena_CalcMinChunkSize(u64 size, u64 alignment) {
   return sizeof(DnMemArenaChunk) + sizeof(DnMemArenaAllocation) + alignment + size;
@@ -64,7 +64,7 @@ static DnMemArenaChunk* DnMemArena_CreateChunk(u64 chunkSize) {
   return chunk;
 }
 
-// ──── MEMORY ARENA ALLOCATOR ────────────────────────────────────────────── //
+// ==== MEMORY ARENA ALLOCATOR ============================================== //
 
 static DnMemArenaAllocation* DnMemArena_GetAllocationHeader(void* allocation) {
   return (DnMemArenaAllocation*)((u8*)allocation - sizeof(DnMemArenaAllocation));
@@ -202,7 +202,7 @@ const DnMemAllocator* DnMemArena_GetAllocator(const DnMemArena* arena) {
   return &arena->allocator;
 }
 
-// ──── MEMORY ARENA INITIALIZATION ───────────────────────────────────────── //
+// ==== MEMORY ARENA INITIALIZATION ========================================= //
 
 DnMemArena* DnMemArena_Create(u64 chunkSize) {
   DN_ASSERT(chunkSize > 0);
@@ -255,7 +255,7 @@ void DnMemArena_Destroy(DnMemArena* arena) {
   DnMemVirtual_Release(arena);
 }
 
-// ──── MEMORY ARENA SCOPE ────────────────────────────────────────────────── //
+// ==== MEMORY ARENA SCOPE ================================================== //
 
 typedef struct DnMemArenaScopeOpaque {
   alignas(DnMem_DefaultAlignment)

@@ -5,7 +5,7 @@
   #include <winnt.h>
 #endif
 
-// ──── WINDOWS SPECIFIC FUNCTIONS ────────────────────────────────────────── //
+// ==== WINDOWS SPECIFIC FUNCTIONS ========================================== //
 
 #if DN_PLATFORM_WINDOWS
 

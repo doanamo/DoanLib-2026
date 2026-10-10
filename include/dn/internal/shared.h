@@ -2,11 +2,11 @@
 
 #include "../shared.h"
 
-// ──── LOGGING MACROS ────────────────────────────────────────────────────── //
+// ==== LOGGING MACROS ====================================================== //
 
 void DnLog_Info(const char* format, const char* file, u32 line, ...);
 void DnLog_Error(const char* format, const char* file, u32 line, ...);
 
-// ──── ASSERTION MACROS ──────────────────────────────────────────────────── //
+// ==== ASSERTION MACROS ==================================================== //
 
 void DnAssert_Internal(const char* expression, const char* file, u32 line);

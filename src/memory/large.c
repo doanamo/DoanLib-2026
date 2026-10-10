@@ -1,7 +1,7 @@
 #include "dn/memory.h"
 #include "dn/math.h"
 
-// ──── LARGE MEMORY ──────────────────────────────────────────────────────── //
+// ==== LARGE MEMORY ======================================================== //
 
 // #todo: Introduce page allocator that could reserve a very large range of
 // virtual memory and then commit pages on demand to avoid expensive system

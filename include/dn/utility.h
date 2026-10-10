@@ -4,7 +4,7 @@
 #include "string.h"
 #include "structs.h"
 
-// ──── FILE UTILITY ──────────────────────────────────────────────────────── //
+// ==== FILE UTILITY ======================================================== //
 
 // Reads the contents of a text file and returns an string.
 bool DnUtil_ReadTextFile(const DnMemAllocator* allocator, DnStrView path, DnStr* string);

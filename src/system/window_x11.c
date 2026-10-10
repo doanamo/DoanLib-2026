@@ -1,6 +1,6 @@
 #include "window.h"
 
-// ──── WINDOW X11 INTERNAL ───────────────────────────────────────────────── //
+// ==== WINDOW X11 INTERNAL ================================================= //
 
 bool DnSysWindowInternal_Create(DnSysWindow* window) {
   DN_ASSERT(window);
@@ -34,7 +34,7 @@ void DnSysWindowInternal_Present(DnSysWindow* window, const u32* pixels, i32 wid
   // TODO
 }
 
-// ──── WINDOW X11 SETTERS ────────────────────────────────────────────────── //
+// ==== WINDOW X11 SETTERS ================================================== //
 
 void DnSysWindowInternal_SetTitle(DnSysWindow* window, DnStrView title) {
   DN_ASSERT(window->handle);
@@ -58,7 +58,7 @@ void DnSysWindowInternal_SetVisibility(DnSysWindow* window, bool visible) {
   // TODO
 }
 
-// ──── WINDOW X11 GETTERS ────────────────────────────────────────────────── //
+// ==== WINDOW X11 GETTERS ================================================== //
 
 i32 DnSysWindowInternal_GetWidth(DnSysWindow* window) {
   // TODO

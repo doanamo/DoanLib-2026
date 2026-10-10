@@ -1,7 +1,7 @@
 #include "dn/shared.h"
 #include <stdio.h>
 
-// ──── STATIC ASSERTIONS ─────────────────────────────────────────────────── //
+// ==== STATIC ASSERTIONS =================================================== //
 
 static_assert(sizeof(i8) == 1);
 static_assert(sizeof(i16) == 2);
@@ -14,7 +14,7 @@ static_assert(sizeof(u64) == 8);
 static_assert(sizeof(f32) == 4);
 static_assert(sizeof(f64) == 8);
 
-// ──── LOGGING ───────────────────────────────────────────────────────────── //
+// ==== LOGGING ============================================================= //
 
 void DnLog_Epilogue(FILE* stream, const char* file, u32 line) {
 #if DN_LOG_WITH_SOURCE_LINE
@@ -45,7 +45,7 @@ void DnLog_Error(const char* format, const char* file, u32 line, ...) {
   va_end(args);
 }
 
-// ──── ASSERTION ─────────────────────────────────────────────────────────── //
+// ==== ASSERTION =========================================================== //
 
 void DnAssert_Internal(const char* expression, const char* file, u32 line) {
   DN_UNUSED(expression);
@@ -55,7 +55,7 @@ void DnAssert_Internal(const char* expression, const char* file, u32 line) {
   DN_ABORT();
 }
 
-// ──── POSITIONAL INDEXING ───────────────────────────────────────────────── //
+// ==== POSITIONAL INDEXING ================================================= //
 
 void DnRange_ToIndex(i32* i, u32 length) {
   DN_ASSERT(i != nullptr);

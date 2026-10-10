@@ -2,7 +2,7 @@
 
 #include "string.h"
 
-// ──── APPLICATION ───────────────────────────────────────────────────────── //
+// ==== APPLICATION ========================================================= //
 
 typedef enum DnExitCode DnExitCode;
 typedef struct DnSysWindow DnSysWindow;

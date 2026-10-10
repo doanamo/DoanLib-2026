@@ -4,7 +4,7 @@
 #include <malloc.h>
 #include <string.h>
 
-// ──── MALLOC ALLOCATOR ──────────────────────────────────────────────────── //
+// ==== MALLOC ALLOCATOR ==================================================== //
 
 static void* DnMemMalloc_Alloc(const DnMemAllocator* allocator, u64 size, u64 alignment) {
   DN_ASSERT(allocator);

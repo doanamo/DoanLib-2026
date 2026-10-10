@@ -4,7 +4,7 @@
 #include "string.h"
 #include "internal/main.h"
 
-// ──── EXIT CODES ────────────────────────────────────────────────────────── //
+// ==== EXIT CODES ========================================================== //
 
 // List of known exit codes returned by the library.
 typedef enum DnExitCode {
@@ -16,7 +16,7 @@ typedef enum DnExitCode {
   DnExitCode_CommandLineFailure = 5,
 } DnExitCode;
 
-// ──── MAIN ENTRY ────────────────────────────────────────────────────────── //
+// ==== MAIN ENTRY ========================================================== //
 
 // Helps define the main entry point for the library. This is for convenience
 // and for aid in correctness of initialization and deinitialization.
@@ -26,7 +26,7 @@ typedef enum DnExitCode {
   } \
   DnExitCode DnMain()
 
-// ──── LIBRARY INIT ──────────────────────────────────────────────────────── //
+// ==== LIBRARY INIT ======================================================== //
 
 // Initializes the library. Should be called before any other library functions
 // at the very beginning of main().
@@ -36,7 +36,7 @@ bool DnLib_Init();
 // have been called at the very end of main().
 void DnLib_Deinit();
 
-// ──── COMMAND LINE ──────────────────────────────────────────────────────── //
+// ==== COMMAND LINE ======================================================== //
 
 // Command line argument structure.
 typedef struct DnCmdLine {

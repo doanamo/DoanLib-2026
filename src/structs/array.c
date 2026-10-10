@@ -1,6 +1,6 @@
 #include <dn/structs.h>
 
-// ──── ARRAY INTERNAL ────────────────────────────────────────────────────── //
+// ==== ARRAY INTERNAL ====================================================== //
 
 void DnArrayInternal_Own(DnArrayInternal* array, void* data, u64 elementCount, u64 typeSize, u64 typeAlignment) {
   DN_ASSERT(array);

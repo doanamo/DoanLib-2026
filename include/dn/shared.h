@@ -6,7 +6,7 @@
 #include <stdarg.h>
 #include <memory.h>
 
-// ──── PREDEFINED TYPES ──────────────────────────────────────────────────── //
+// ==== PREDEFINED TYPES ==================================================== //
 
 typedef int8_t i8;
 typedef int16_t i16;
@@ -19,11 +19,11 @@ typedef uint64_t u64;
 typedef float f32;
 typedef double f64;
 
-// ──── INTERNAL INCLUDE ──────────────────────────────────────────────────── //
+// ==== INTERNAL INCLUDE ==================================================== //
 
 #include "internal/shared.h"
 
-// ──── GLOBAL DEFINES ────────────────────────────────────────────────────── //
+// ==== GLOBAL DEFINES ====================================================== //
 
 // Defines whether logging is enabled.
 #ifndef DN_LOG_ENABLED
@@ -40,7 +40,7 @@ typedef double f64;
   #define DN_ASSERT_ENABLED !DN_CONFIG_RELEASE
 #endif
 
-// ──── COMPILER MACROS ───────────────────────────────────────────────────── //
+// ==== COMPILER MACROS ===================================================== //
 
 // Marks variable as intentionally unused to suppress compiler warnings.
 #define DN_UNUSED(x) (void)(x)
@@ -57,7 +57,7 @@ typedef double f64;
 // Aborts the process.
 #define DN_ABORT() __builtin_trap()
 
-// ──── COMMON MACROS ─────────────────────────────────────────────────────── //
+// ==== COMMON MACROS ======================================================= //
 
 // Returns the length of a statically allocated array.
 #define DN_ARRAY_LENGTH(array) (sizeof(array) / sizeof((array)[0]))
@@ -69,7 +69,7 @@ typedef double f64;
     b = _temp; \
   })
 
-// ──── LOGGING MACROS ────────────────────────────────────────────────────── //
+// ==== LOGGING MACROS ====================================================== //
 
 // Always log info message using printf-style formatting.
 #define DN_LOG_ALWAYS_INFO(format, ...) DnLog_Info(format, __FILE__, __LINE__ __VA_OPT__(,) __VA_ARGS__)
@@ -88,7 +88,7 @@ typedef double f64;
   #define DN_LOG_ERROR(format, ...)
 #endif
 
-// ──── ASSERTION MACROS ──────────────────────────────────────────────────── //
+// ==== ASSERTION MACROS ==================================================== //
 
 // Assertion macro that is always executed, even when assertions are disabled.
 #define DN_ASSERT_ALWAYS(expression) ({ \
@@ -121,7 +121,7 @@ typedef double f64;
   static_assert(_Generic(typeof_unqual(left), typeof_unqual(right): true, default: false), \
   "Unqualified types are not equal: " #left " and " #right);
 
-// ──── POSITIONAL INDEXING ───────────────────────────────────────────────── //
+// ==== POSITIONAL INDEXING ================================================= //
 
 // Some functions can accept or return positional ranges instead of zero-based
 // indexes that can be positive integers between 1:length, or negative integers

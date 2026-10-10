@@ -1,7 +1,7 @@
 #include "dn/string.h"
 #include <string.h>
 
-// ──── STRING STRUCT ─────────────────────────────────────────────────────── //
+// ==== STRING STRUCT ======================================================= //
 
 DnStr DnStr_Create(const DnMemAllocator* allocator, u32 capacity) {
   DN_ASSERT(allocator != nullptr);
@@ -140,7 +140,7 @@ bool DnStr_IsValid(DnStr string) {
   }
 }
 
-// ──── STRING FUNCTIONS ──────────────────────────────────────────────────── //
+// ==== STRING FUNCTIONS ==================================================== //
 
 void DnStr_Reserve(const DnMemAllocator* allocator, DnStr* string, u32 capacity) {
   DN_ASSERT(allocator != nullptr);

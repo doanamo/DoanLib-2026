@@ -3,7 +3,7 @@
 #include "dn/system.h"
 #include "dn/raster.h"
 
-// ──── APPLICATION ───────────────────────────────────────────────────────── //
+// ==== APPLICATION ========================================================= //
 
 typedef struct DnAppExample {
   DnApp app;
@@ -68,7 +68,7 @@ void DnAppExample_OnClose(DnApp* app, bool* close) {
   DN_UNUSED(close);
 }
 
-// ──── MAIN ──────────────────────────────────────────────────────────────── //
+// ==== MAIN ================================================================ //
 
 DN_DEFINE_MAIN_ENTRY() {
   DnAppExample exampleApp = {

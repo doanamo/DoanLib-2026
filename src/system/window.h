@@ -1,7 +1,7 @@
 #include "dn/system.h"
 #include "dn/memory.h"
 
-// ──── WINDOW STRUCT ─────────────────────────────────────────────────────── //
+// ==== WINDOW STRUCT ======================================================= //
 
 #if DN_PLATFORM_LINUX
   typedef void* DnSysWindow_Handle;
@@ -25,7 +25,7 @@ typedef struct DnSysWindow {
   void* closeUserdata;
 } DnSysWindow;
 
-// ──── WINDOW INTERNAL ───────────────────────────────────────────────────── //
+// ==== WINDOW INTERNAL ===================================================== //
 
 bool DnSysWindowInternal_Create(DnSysWindow* window);
 void DnSysWindowInternal_Destroy(DnSysWindow* window);

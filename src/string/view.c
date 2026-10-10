@@ -2,7 +2,7 @@
 #include "dn/memory.h"
 #include <string.h>
 
-// ──── STRING VIEW CONSTANTS ─────────────────────────────────────────────── //
+// ==== STRING VIEW CONSTANTS =============================================== //
 
 const DnStrView DnStrView_Empty = DN_STR_VIEW("");
 const DnStrView DnStrView_Letter = DN_STR_VIEW("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz");
@@ -12,7 +12,7 @@ const DnStrView DnStrView_AlphaNumeric = DN_STR_VIEW("ABCDEFGHIJKLMNOPQRSTUVWXYZ
 const DnStrView DnStrView_UpperCase = DN_STR_VIEW("ABCDEFGHIJKLMNOPQRSTUVWXYZ");
 const DnStrView DnStrView_LowerCase = DN_STR_VIEW("abcdefghijklmnopqrstuvwxyz");
 
-// ──── STRING VIEW STRUCT ────────────────────────────────────────────────── //
+// ==== STRING VIEW STRUCT ================================================== //
 
 DnStrView DnStrView_FromCStr(const char* string) {
   return (DnStrView) {
@@ -52,7 +52,7 @@ bool DnStrView_IsValid(DnStrView view) {
   return view.data || view.length == 0;
 }
 
-// ──── STRING VIEW FUNCTIONS ─────────────────────────────────────────────── //
+// ==== STRING VIEW FUNCTIONS =============================================== //
 
 DnStrView DnStr_SubStr(DnStrView view, DnRange range) {
   DN_ASSERT(DnStrView_IsValid(view));

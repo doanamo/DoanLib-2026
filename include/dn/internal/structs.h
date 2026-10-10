@@ -3,7 +3,7 @@
 #include "dn/shared.h"
 #include "dn/memory.h"
 
-// ──── ARRAY INTERNAL ────────────────────────────────────────────────────── //
+// ==== ARRAY INTERNAL ====================================================== //
 
 typedef struct DnArrayInternal {
   void** data;

@@ -2,7 +2,7 @@
 
 #include "shared.h"
 
-// ──── MEMORY DEFINES ────────────────────────────────────────────────────── //
+// ==== MEMORY DEFINES ====================================================== //
 
 // Defines whether debug memory patterns are enabled to aid debugging. Such
 // patterns are used to mark memory regions that have been e.g. allocated or
@@ -10,7 +10,7 @@
 // processes and also memory dumps.
 #define DN_MEM_PATTERNS_ENABLED !DN_CONFIG_RELEASE
 
-// ──── MEMORY COMMON ─────────────────────────────────────────────────────── //
+// ==== MEMORY COMMON ======================================================= //
 
 // Converts a value in kilobytes (consisting of 1024 bytes each) to bytes.
 // Returns an integer value.
@@ -36,7 +36,7 @@
 // Returns a floating-point value which may represent fraction of a gigabyte.
 #define DnMem_ToGB(bytes) ((f64)(bytes) / (1ull << 30))
 
-// ──── MEMORY CONSTANTS ──────────────────────────────────────────────────── //
+// ==== MEMORY CONSTANTS ==================================================== //
 
 // Default memory alignment in bytes for memory allocations, imposed by C
 // standard library for malloc, which must be not be smaller than the alignment
@@ -70,7 +70,7 @@ constexpr u64 DnMem_LargeSizeThreshold = DnMem_FromKB(128);
   constexpr u8 DnMem_PatternPadding = 0xFD;
 #endif
 
-// ──── MEMORY INITIALIZATION ─────────────────────────────────────────────── //
+// ==== MEMORY INITIALIZATION =============================================== //
 
 // Initializes the memory system with the given configuration. Should be called
 // only once at the very beginning of the program, before any memory operations.
@@ -82,7 +82,7 @@ bool DnMem_Init();
 // memory leaks).
 void DnMem_Deinit();
 
-// ──── MEMORY VIRTUAL ────────────────────────────────────────────────────── //
+// ==== MEMORY VIRTUAL ====================================================== //
 
 // Reserves virtual address space of the given size without committing. The size
 // is rounded up to a multiple of system page size. Returns the base address of
@@ -116,7 +116,7 @@ void DnMemVirtual_Release(void* page);
 // expensive and should be called as rarely as possible.
 u64 DnMemVirtual_QuerySize(void* page);
 
-// ──── MEMORY ALLOCATION ─────────────────────────────────────────────────── //
+// ==== MEMORY ALLOCATION =================================================== //
 
 // Shorthand macro for allocating memory from an allocator.
 #define DnMem_Alloc(allocator, size, alignment) ({ \
@@ -153,7 +153,7 @@ u64 DnMemVirtual_QuerySize(void* page);
 #define DnMem_ReallocTypes(allocator, allocation, type, count) \
   DnMem_Realloc(allocator, allocation, sizeof(type) * (count), alignof(type))
 
-// ──── MEMORY ALLOCATOR ──────────────────────────────────────────────────── //
+// ==== MEMORY ALLOCATOR ==================================================== //
 
 typedef struct DnMemAllocator DnMemAllocator;
 
@@ -193,7 +193,7 @@ const DnMemAllocator* DnMem_LargeAllocator();
 // DnMemTemp_PushScope() and DnMemTemp_PopScope() for scoped allocations.
 const DnMemAllocator* DnMem_TempAllocator();
 
-// ──── MEMORY ARENA ──────────────────────────────────────────────────────── //
+// ==== MEMORY ARENA ======================================================== //
 
 // Memory arena allocator that represents a set of memory regions of given chunk
 // size. The arena behaves like a simple bump allocator, allowing for fast
@@ -237,7 +237,7 @@ DnMemArenaScope DnMemArena_PushScope(DnMemArena* arena);
 // that were made since the scope was pushed.
 void DnMemArena_PopScope(DnMemArenaScope* scope);
 
-// ──── MEMORY TEMPORARY ──────────────────────────────────────────────────── //
+// ==== MEMORY TEMPORARY ==================================================== //
 
 // Alias for DnMemArena scope which temporary allocator is backed by.
 typedef struct DnMemArenaScope DnMemTempScope;

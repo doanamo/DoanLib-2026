@@ -1,6 +1,6 @@
 #include "window.h"
 
-// ──── WINDOW WIN32 PROCEDURE ────────────────────────────────────────────── //
+// ==== WINDOW WIN32 PROCEDURE ============================================== //
 
 static LRESULT CALLBACK DnSysWindowInternal_Procedure(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam) {
   DnSysWindow* window = (DnSysWindow*)GetWindowLongPtr(hWnd, GWLP_USERDATA);
@@ -40,7 +40,7 @@ static LRESULT CALLBACK DnSysWindowInternal_Procedure(HWND hWnd, UINT uMsg, WPAR
   return DefWindowProc(hWnd, uMsg, wParam, lParam);
 }
 
-// ──── WINDOW WIN32 INTERNAL ─────────────────────────────────────────────── //
+// ==== WINDOW WIN32 INTERNAL =============================================== //
 
 bool DnSysWindowInternal_Create(DnSysWindow* window) {
   DN_ASSERT(window);
@@ -140,7 +140,7 @@ void DnSysWindowInternal_Present(DnSysWindow* window, const u32* pixels, i32 wid
   ReleaseDC(window->handle, deviceContext);
 }
 
-// ──── WINDOW WIN32 SETTERS ──────────────────────────────────────────────── //
+// ==== WINDOW WIN32 SETTERS ================================================ //
 
 void DnSysWindowInternal_SetTitle(DnSysWindow* window, DnStrView title) {
   DN_ASSERT(window->handle);
@@ -170,7 +170,7 @@ void DnSysWindowInternal_SetVisibility(DnSysWindow* window, bool visible) {
   ShowWindow(window->handle, visible ? SW_SHOW : SW_HIDE);
 }
 
-// ──── WINDOW WIN32 GETTERS ──────────────────────────────────────────────── //
+// ==== WINDOW WIN32 GETTERS ================================================ //
 
 i32 DnSysWindowInternal_GetWidth(DnSysWindow* window) {
   RECT clientSize;
@@ -184,7 +184,7 @@ i32 DnSysWindowInternal_GetHeight(DnSysWindow* window) {
   return clientSize.bottom;
 }
 
-// ──── WINDOW WIN32 SPECIFIC ────────────────────────────────────────────────────── //
+// ==== WINDOW WIN32 SPECIFIC =============================================== //
 
 HWND DnSysWin32_GetHandle(DnSysWindow* window) {
   DN_ASSERT(window->handle);

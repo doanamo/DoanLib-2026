@@ -8,7 +8,7 @@
   #include <windows.h>
 #endif
 
-// ──── SYSTEM WINDOW ─────────────────────────────────────────────────────── //
+// ==== SYSTEM WINDOW ======================================================= //
 
 // Opaque handle for system window.
 typedef struct DnSysWindow DnSysWindow;
@@ -55,7 +55,7 @@ i32 DnSysWindow_GetWidth(DnSysWindow* window);
 // Returns the height of the window's client area.
 i32 DnSysWindow_GetHeight(DnSysWindow* window);
 
-// ──── PLATFORM SPECIFIC ─────────────────────────────────────────────────── //
+// ==== PLATFORM SPECIFIC =================================================== //
 
 #if DN_PLATFORM_WINDOWS
   // Returns Win32 handle of the window.

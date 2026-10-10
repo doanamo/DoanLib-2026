@@ -1,6 +1,6 @@
 #include "window.h"
 
-// ──── WINDOW METHODS ────────────────────────────────────────────────────── //
+// ==== WINDOW METHODS ====================================================== //
 
 DnSysWindow* DnSysWindow_Create() {
   DN_LOG_INFO("Creating system window");
@@ -54,7 +54,7 @@ void DnSysWindow_Present(DnSysWindow* window, const u32* pixels, i32 width, i32 
   DnSysWindowInternal_Present(window, pixels, width, height);
 }
 
-// ──── WINDOW SETTERS ────────────────────────────────────────────────────── //
+// ==== WINDOW SETTERS ====================================================== //
 
 void DnSysWindow_SetTitle(DnSysWindow* window, DnStrView title) {
   DN_ASSERT(window);
@@ -86,7 +86,7 @@ void DnSysWindow_SetCloseCallback(DnSysWindow* window, DnSysWindowCloseCallback 
   window->closeUserdata = userdata;
 }
 
-// ──── WINDOW GETTERS ────────────────────────────────────────────────────── //
+// ==== WINDOW GETTERS ====================================================== //
 
 bool DnSysWindow_IsClosing(DnSysWindow* window) {
   return window->closing;
@@ -100,7 +100,7 @@ i32 DnSysWindow_GetHeight(DnSysWindow* window) {
   return window->height;
 }
 
-// ──── WINDOW INTERNAL ───────────────────────────────────────────────────── //
+// ==== WINDOW INTERNAL ===================================================== //
 
 void DnSysWindowInternal_OnSizeChange(DnSysWindow* window) {
   DN_ASSERT(window);
