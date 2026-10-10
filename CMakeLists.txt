@@ -65,11 +65,11 @@ function(dn_target_setup TARGET)
     $<$<CONFIG:Release>:-flto=full>
   )
 
-  if (CMAKE_SYSTEM_NAME STREQUAL "Linux")
+  if(LINUX)
     target_compile_definitions(${TARGET} PRIVATE
       DN_PLATFORM_LINUX=$<PLATFORM_ID:Linux>
     )
-  elseif (CMAKE_SYSTEM_NAME STREQUAL "Windows")
+  elseif(WIN32)
     target_compile_definitions(${TARGET} PRIVATE
       DN_PLATFORM_WINDOWS=$<PLATFORM_ID:Windows>
       _CRT_SECURE_NO_WARNINGS
@@ -80,13 +80,13 @@ function(dn_target_setup TARGET)
       LINKER:/ENTRY:mainCRTStartup
     )
 
-    # Hide console window in Release configuration.
     set_target_properties(${TARGET} PROPERTIES
+      # Hide console window in Release configuration.
       WIN32_EXECUTABLE $<CONFIG:Release>
     )
 
-    # Enable debug CRT runtime in Debug configuration only.
     set_property(TARGET ${TARGET} PROPERTY
+      # Enable debug CRT runtime in Debug configuration only.
       MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL"
     )
   endif()
