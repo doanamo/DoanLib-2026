@@ -117,6 +117,16 @@ set(SOURCE_FILES
   "src/app.c"
 )
 
+if(UNIX)
+  list(APPEND SOURCE_FILES
+    "src/system/window_x11.c"
+  )
+elseif(WIN32)
+  list(APPEND SOURCE_FILES
+    "src/system/window_win32.c"
+  )
+endif()
+
 add_library(DoanLib STATIC ${SOURCE_FILES})
 target_include_directories(DoanLib PRIVATE "src/")
 target_include_directories(DoanLib PUBLIC "include/")

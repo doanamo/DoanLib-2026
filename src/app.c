@@ -104,7 +104,7 @@ DnExitCode DnApp_Run(DnApp* app, const DnAppConfig* config) {
   while (!DnSysWindow_IsClosing(app->window)) {
     DnMemTempScope tempScope = DnMemTemp_PushScope();
 
-    DnSysWindow_ProcessMessages(app->window);
+    DnSysWindow_Update(app->window);
     DnApp_Update(app, 0.0f);
     DnApp_Render(app, 1.0f);
 

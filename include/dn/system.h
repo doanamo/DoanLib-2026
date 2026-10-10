@@ -3,8 +3,10 @@
 #include "shared.h"
 #include "string.h"
 
-#define WIN32_LEAN_AND_MEAN
-#include <windows.h>
+#if DN_PLATFORM_WINDOWS
+  #define WIN32_LEAN_AND_MEAN
+  #include <windows.h>
+#endif
 
 // ──── SYSTEM WINDOW ─────────────────────────────────────────────────────── //
 
@@ -20,11 +22,11 @@ typedef void (*DnSysWindowCloseCallback)(bool* closing, void* userdata);
 // Creates an application window. Window is initially created as hidden.
 DnSysWindow* DnSysWindow_Create();
 
-// Processes pending window messages.
-void DnSysWindow_ProcessMessages(DnSysWindow* window);
-
 // Closes and destroys the window.
 void DnSysWindow_Destroy(DnSysWindow* window);
+
+// Update window by pocessesing pending messages.
+void DnSysWindow_Update(DnSysWindow* window);
 
 // Presents pixels array on the window surface.
 void DnSysWindow_Present(DnSysWindow* window, const u32* pixels, i32 width, i32 height);
@@ -32,8 +34,7 @@ void DnSysWindow_Present(DnSysWindow* window, const u32* pixels, i32 width, i32 
 // Sets the title of the window.
 void DnSysWindow_SetTitle(DnSysWindow* window, DnStrView title);
 
-// Sets the size of the window's client area, which might be smaller than the
-// window's actual size.
+// Sets the size of the window's usable client area.
 void DnSysWindow_SetSize(DnSysWindow* window, i32 width, i32 height);
 
 // Sets the visibility of the window.
@@ -54,13 +55,13 @@ i32 DnSysWindow_GetWidth(DnSysWindow* window);
 // Returns the height of the window's client area.
 i32 DnSysWindow_GetHeight(DnSysWindow* window);
 
-// Returns Win32 handle of the window.
-HWND DnSysWindow_GetHandle(DnSysWindow* window);
-
 // ──── PLATFORM SPECIFIC ─────────────────────────────────────────────────── //
 
 #if DN_PLATFORM_WINDOWS
+  // Returns Win32 handle of the window.
+  HWND DnSysWin32_GetHandle(DnSysWindow* window);
+
   // Logs the last error from the Windows API if an error has occurred. Does not
   // do anything if no error has occurred.
   void DnSysWin32_LogLastError();
-#endif
+#endif // DN_PLATFORM_WINDOWS
