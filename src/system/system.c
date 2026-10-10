@@ -1,6 +1,9 @@
 #include "dn/system.h"
-#include <winerror.h>
-#include <winnt.h>
+
+#if DN_PLATFORM_WINDOWS
+  #include <winerror.h>
+  #include <winnt.h>
+#endif
 
 // ──── WINDOWS SPECIFIC FUNCTIONS ────────────────────────────────────────── //
 
