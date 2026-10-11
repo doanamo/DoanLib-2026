@@ -46,7 +46,7 @@ function(dn_target_setup TARGET)
     -g
 
     # Additional optimizations.
-    $<$<CONFIG:Development>:-flto=thin>
+    $<$<CONFIG:Develop>:-flto=thin>
     $<$<CONFIG:Release>:-flto=full>
     -fstrict-aliasing
     -ffast-math
@@ -57,7 +57,7 @@ function(dn_target_setup TARGET)
     -g
 
     # Additional optimizations.
-    $<$<CONFIG:Development>:-flto=thin>
+    $<$<CONFIG:Develop>:-flto=thin>
     $<$<CONFIG:Release>:-flto=full>
   )
 
