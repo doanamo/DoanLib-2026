@@ -59,8 +59,8 @@ void* DnMemVirtual_Reserve(u64 size) {
 
   void* page = VirtualAlloc(nullptr, size, MEM_RESERVE, PAGE_NOACCESS);
   if (DN_UNLIKELY(page == nullptr)) {
-    DN_LOG_ERROR("Failed to reserve virtual memory");
     DnSys_LogLastError();
+    DN_LOG_ERROR("Failed to reserve virtual memory");
   }
 
   return page;
@@ -77,8 +77,8 @@ void* DnMemVirtual_Commit(void* page, u64 size) {
 
   page = VirtualAlloc(page, size, flags, PAGE_READWRITE);
   if (DN_UNLIKELY(page == nullptr)) {
-    DN_LOG_ERROR("Failed to commit virtual memory");
     DnSys_LogLastError();
+    DN_LOG_ERROR("Failed to commit virtual memory");
   }
 
   return page;
@@ -90,8 +90,8 @@ void DnMemVirtual_Decommit(void* page, u64 size) {
   DN_ASSERT(DnIsAligned(size, DnMemVirtual_GetPageGranularity()));
 
   if (DN_UNLIKELY(VirtualFree(page, size, MEM_DECOMMIT) == 0)) {
-    DN_LOG_ERROR("Failed to decommit virtual memory");
     DnSys_LogLastError();
+    DN_LOG_ERROR("Failed to decommit virtual memory");
   }
 }
 
@@ -102,8 +102,8 @@ void DnMemVirtual_Release(void* page, u64 size) {
 
   // Note: VirtualFree requires zero size when releasing whole reservation.
   if (DN_UNLIKELY(VirtualFree(page, 0, MEM_RELEASE) == 0)) {
-    DN_LOG_ERROR("Failed to release virtual memory");
     DnSys_LogLastError();
+    DN_LOG_ERROR("Failed to release virtual memory");
   }
 }
 
@@ -118,8 +118,8 @@ static bool DnMemVirtualInternal_Init() {
 
   long pageSize = sysconf(_SC_PAGESIZE);
   if (DN_UNLIKELY(pageSize <= 0)) {
-    DN_LOG_ERROR("Failed to query system memory page size");
     DnSys_LogLastError();
+    DN_LOG_ERROR("Failed to query system memory page size");
     return false;
   }
 
@@ -135,8 +135,8 @@ void* DnMemVirtual_Reserve(u64 size) {
 
   void* page = mmap(nullptr, size, PROT_NONE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
   if (DN_UNLIKELY(page == MAP_FAILED)) {
-    DN_LOG_ERROR("Failed to reserve virtual memory");
     DnSys_LogLastError();
+    DN_LOG_ERROR("Failed to reserve virtual memory");
     return nullptr;
   }
 
@@ -157,8 +157,8 @@ void* DnMemVirtual_Commit(void* page, u64 size) {
   }
 
   if (DN_UNLIKELY(page == MAP_FAILED)) {
-    DN_LOG_ERROR("Failed to commit virtual memory");
     DnSys_LogLastError();
+    DN_LOG_ERROR("Failed to commit virtual memory");
     return nullptr;
   }
 
@@ -172,8 +172,8 @@ void DnMemVirtual_Decommit(void* page, u64 size) {
 
   page = mmap(page, size, PROT_NONE, MAP_FIXED | MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
   if (DN_UNLIKELY(page == MAP_FAILED)) {
-    DN_LOG_ERROR("Failed to decommit virtual memory");
     DnSys_LogLastError();
+    DN_LOG_ERROR("Failed to decommit virtual memory");
   }
 }
 
@@ -182,8 +182,8 @@ void DnMemVirtual_Release(void* page, u64 size) {
   DN_ASSERT(size != 0);
 
   if (DN_UNLIKELY(munmap(page, size) != 0)) {
-    DN_LOG_ERROR("Failed to release virtual memory");
     DnSys_LogLastError();
+    DN_LOG_ERROR("Failed to release virtual memory");
   }
 }
 
