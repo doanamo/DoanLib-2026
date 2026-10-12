@@ -29,17 +29,33 @@ static void* DnMemMalloc_Alloc(const DnMemAllocator* allocator, u64 size, u64 al
   return allocation;
 }
 
+static void DnMemMalloc_Free(const DnMemAllocator* allocator, void* allocation) {
+  DN_ASSERT(allocator);
+  DN_UNUSED(allocator);
+
+#if DN_PLATFORM_LINUX
+  free(allocation);
+#elif DN_PLATFORM_WINDOWS
+  _aligned_free(allocation);
+#else
+  #error "Unsupported platform"
+#endif
+}
+
 static void* DnMemMalloc_Realloc(const DnMemAllocator* allocator, void* allocation, u64 size, u64 alignment) {
   DN_ASSERT(allocator);
   DN_UNUSED(allocator);
+
+  if (size == 0) {
+    DnMemMalloc_Free(allocator, allocation);
+    return nullptr;
+  }
+
   DN_ASSERT(alignment > 0);
 
 #if DN_PLATFORM_LINUX
   void* reallocation = nullptr;
-  if (size == 0) {
-    free(allocation);
-  }
-  else if (allocation == nullptr) {
+  if (allocation == nullptr) {
     reallocation = DnMemMalloc_Alloc(allocator, size, alignment);
   }
   else if (alignment <= DnMem_DefaultAlignment) {
@@ -58,19 +74,6 @@ static void* DnMemMalloc_Realloc(const DnMemAllocator* allocator, void* allocati
 #endif
 
   return reallocation;
-}
-
-static void DnMemMalloc_Free(const DnMemAllocator* allocator, void* allocation) {
-  DN_ASSERT(allocator);
-  DN_UNUSED(allocator);
-
-#if DN_PLATFORM_LINUX
-  free(allocation);
-#elif DN_PLATFORM_WINDOWS
-  _aligned_free(allocation);
-#else
-  #error "Unsupported platform"
-#endif
 }
 
 static DnMemAllocator g_dnMemMallocAllocator = {
