@@ -38,36 +38,42 @@ void DnTest_MemoryVirtual() {
   DnMemVirtual_Release(reserved, size);
 }
 
-void DnTest_MemoryAllocate(const DnMemAllocator* allocator) {
-  void* allocation = DnMem_Alloc(allocator, 128, 16);
+static u8 DnTest_MemoryPattern(u64 index) {
+  // Prime period avoids pattern repeating on page boundaries.
+  // This is useful for testing integrity of memory data before/after.
+  return (u8)(index % 251);
+}
+
+void DnTest_MemoryAllocate(const DnMemAllocator* allocator, u64 size) {
+  void* allocation = DnMem_Alloc(allocator, size, 16);
   DN_ASSERT(allocation != nullptr);
   DN_ASSERT(DnIsAligned(allocation, 16));
 
   DnMem_Free(allocator, allocation);
 }
 
-void DnTest_MemoryReallocate(const DnMemAllocator* allocator) {
+void DnTest_MemoryReallocate(const DnMemAllocator* allocator, u64 size) {
   void* allocation = nullptr;
-  allocation = DnMem_Realloc(allocator, allocation, 256, 32);
+  allocation = DnMem_Realloc(allocator, allocation, size, 32);
   DN_ASSERT(allocation != nullptr);
   DN_ASSERT(DnIsAligned(allocation, 32));
 
-  for (u64 i = 0; i < 256; ++i) {
-    ((u8*)allocation)[i] = (u8)i;
+  for (u64 i = 0; i < size; ++i) {
+    ((u8*)allocation)[i] = DnTest_MemoryPattern(i);
   }
 
-  allocation = DnMem_Realloc(allocator, allocation, 512, 32);
+  allocation = DnMem_Realloc(allocator, allocation, size * 2, 32);
   DN_ASSERT(allocation != nullptr);
 
-  for (u64 i = 0; i < 256; ++i) {
-    DN_ASSERT(((u8*)allocation)[i] == (u8)i);
+  for (u64 i = 0; i < size; ++i) {
+    DN_ASSERT(((u8*)allocation)[i] == DnTest_MemoryPattern(i));
   }
 
-  allocation = DnMem_Realloc(allocator, allocation, 128, 32);
+  allocation = DnMem_Realloc(allocator, allocation, size / 2, 32);
   DN_ASSERT(allocation != nullptr);
 
-  for (u64 i = 0; i < 128; ++i) {
-    DN_ASSERT(((u8*)allocation)[i] == (u8)i);
+  for (u64 i = 0; i < size / 2; ++i) {
+    DN_ASSERT(((u8*)allocation)[i] == DnTest_MemoryPattern(i));
   }
 
   allocation = DnMem_Realloc(allocator, allocation, 0, 0);
@@ -82,35 +88,35 @@ void DnTest_MemoryAllocateType(const DnMemAllocator* allocator) {
   DnMem_Free(allocator, allocation);
 }
 
-void DnTest_MemoryAllocateTypes(const DnMemAllocator* allocator) {
-  DnTest_MemoryStruct* allocation = DnMem_AllocTypes(allocator, DnTest_MemoryStruct, 8);
+void DnTest_MemoryAllocateTypes(const DnMemAllocator* allocator, u64 count) {
+  DnTest_MemoryStruct* allocation = DnMem_AllocTypes(allocator, DnTest_MemoryStruct, count);
   DN_ASSERT(allocation != nullptr);
   DN_ASSERT(DnIsAligned(allocation, alignof(DnTest_MemoryStruct)));
 
   DnMem_Free(allocator, allocation);
 }
 
-void DnTest_MemoryReallocateTypes(const DnMemAllocator* allocator) {
+void DnTest_MemoryReallocateTypes(const DnMemAllocator* allocator, u64 count) {
   DnTest_MemoryStruct* allocation = nullptr;
-  allocation = DnMem_ReallocTypes(allocator, allocation, DnTest_MemoryStruct, 32);
+  allocation = DnMem_ReallocTypes(allocator, allocation, DnTest_MemoryStruct, count);
   DN_ASSERT(allocation != nullptr);
   DN_ASSERT(DnIsAligned(allocation, alignof(DnTest_MemoryStruct)));
 
-  for (u64 i = 0; i < 32; ++i) {
+  for (u64 i = 0; i < count; ++i) {
     allocation[i].value = i;
   }
 
-  allocation = DnMem_ReallocTypes(allocator, allocation, DnTest_MemoryStruct, 64);
+  allocation = DnMem_ReallocTypes(allocator, allocation, DnTest_MemoryStruct, count * 2);
   DN_ASSERT(allocation != nullptr);
 
-  for (u64 i = 0; i < 32; ++i) {
+  for (u64 i = 0; i < count; ++i) {
     DN_ASSERT(allocation[i].value == i);
   }
 
-  allocation = DnMem_ReallocTypes(allocator, allocation, DnTest_MemoryStruct, 32);
+  allocation = DnMem_ReallocTypes(allocator, allocation, DnTest_MemoryStruct, count / 2);
   DN_ASSERT(allocation != nullptr);
 
-  for (u64 i = 0; i < 32; ++i) {
+  for (u64 i = 0; i < count / 2; ++i) {
     DN_ASSERT(allocation[i].value == i);
   }
 
@@ -119,11 +125,20 @@ void DnTest_MemoryReallocateTypes(const DnMemAllocator* allocator) {
 }
 
 void DnTest_MemoryAllocationSuite(const DnMemAllocator* allocator) {
-  DnTest_MemoryAllocate(allocator);
-  DnTest_MemoryReallocate(allocator);
   DnTest_MemoryAllocateType(allocator);
-  DnTest_MemoryAllocateTypes(allocator);
-  DnTest_MemoryReallocateTypes(allocator);
+
+  // Exercise both small sizes and sizes spanning many pages, so allocators
+  // with page granularity (e.g. large allocator) actually move on realloc.
+  const u64 sizes[] = { 256, DnMem_LargeSizeThreshold };
+  for (u64 i = 0; i < DN_ARRAY_LENGTH(sizes); ++i) {
+    u64 size = sizes[i];
+    u64 count = size / sizeof(DnTest_MemoryStruct);
+
+    DnTest_MemoryAllocate(allocator, size);
+    DnTest_MemoryReallocate(allocator, size);
+    DnTest_MemoryAllocateTypes(allocator, count);
+    DnTest_MemoryReallocateTypes(allocator, count);
+  }
 }
 
 void DnTest_MemoryDefault() {
