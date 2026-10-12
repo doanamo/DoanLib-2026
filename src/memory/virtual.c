@@ -2,30 +2,24 @@
 #include "dn/system.h"
 #include "dn/math.h"
 
-#define WIN32_LEAN_AND_MEAN
-#include <windows.h>
+#if DN_PLATFORM_LINUX
+  #include <sys/mman.h>
+  #include <unistd.h>
+#endif
 
-// ==== VIRTUAL MEMORY INITIALIZATION ======================================= //
+// ==== VIRTUAL MEMORY ====================================================== //
+
+static bool DnMemVirtualInternal_Init();
+
+static u64 g_dnMemVirtual_PageGranularity;
+static u64 g_dnMemVirtual_ReserveGranularity;
 
 bool DnMemVirtual_Init() {
-  SYSTEM_INFO systemInfo = {};
-  GetSystemInfo(&systemInfo);
-
-  if (DnMem_SystemPageSize != systemInfo.dwPageSize) {
-    DN_LOG_ERROR("Unexpected system memory page size: expected %llu, got %lu",
-      DnMem_SystemPageSize, systemInfo.dwPageSize);
+  if (!DnMemVirtualInternal_Init())
     return false;
-  }
 
-  DN_LOG_INFO("System memory page size: %llu bytes", DnMem_SystemPageSize);
-
-  if (DnMem_ReservationGranularity != systemInfo.dwAllocationGranularity) {
-    DN_LOG_ERROR("Unexpected system memory reservation granularity: expected %llu, got %lu",
-      DnMem_ReservationGranularity, systemInfo.dwAllocationGranularity);
-    return false;
-  }
-
-  DN_LOG_INFO("System memory reservation granularity: %llu bytes", DnMem_ReservationGranularity);
+  DN_LOG_INFO("System memory page granularity: %llu bytes", DnMemVirtual_GetPageGranularity());
+  DN_LOG_INFO("System memory reserve granularity: %llu bytes", DnMemVirtual_GetReserveGranularity());
 
   return true;
 }
@@ -35,37 +29,65 @@ void DnMemVirtual_Deinit() {
   // whether all virtual pages have been decommitted and released).
 }
 
-// ==== VIRTUAL MEMORY ALLOCATION =========================================== //
+u64 DnMemVirtual_GetPageGranularity() {
+  DN_ASSERT(g_dnMemVirtual_PageGranularity);
+  return g_dnMemVirtual_PageGranularity;
+}
+
+u64 DnMemVirtual_GetReserveGranularity() {
+  DN_ASSERT(g_dnMemVirtual_ReserveGranularity);
+  return g_dnMemVirtual_ReserveGranularity;
+}
+
+// ==== VIRTUAL MEMORY WIN32 ================================================ //
+
+#if DN_PLATFORM_WINDOWS
+
+static bool DnMemVirtualInternal_Init() {
+  SYSTEM_INFO systemInfo = {};
+  GetSystemInfo(&systemInfo);
+
+  g_dnMemVirtual_PageGranularity = systemInfo.dwPageSize;
+  g_dnMemVirtual_ReserveGranularity = systemInfo.dwAllocationGranularity;
+
+  return true;
+}
 
 void* DnMemVirtual_Reserve(u64 size) {
-  void* address = VirtualAlloc(nullptr, size, MEM_RESERVE, PAGE_NOACCESS);
-  if (DN_UNLIKELY(address == nullptr)) {
+  DN_ASSERT(size != 0);
+  DN_ASSERT(DnIsAligned(size, DnMemVirtual_GetReserveGranularity()));
+
+  void* page = VirtualAlloc(nullptr, size, MEM_RESERVE, PAGE_NOACCESS);
+  if (DN_UNLIKELY(page == nullptr)) {
     DN_LOG_ERROR("Failed to reserve virtual memory");
     DnSys_LogLastError();
   }
 
-  return address;
+  return page;
 }
 
-u64 DnMemVirtual_QuerySize(void* page) {
-  DN_ASSERT(page != nullptr);
+void* DnMemVirtual_Commit(void* page, u64 size) {
+  DN_ASSERT(page == nullptr || DnIsAligned((u64)page, DnMemVirtual_GetPageGranularity()));
+  DN_ASSERT(size != 0 && DnIsAligned(size, DnMemVirtual_GetPageGranularity()));
 
-  // Note: this only works for memory regions sharing same attributes, that were
-  // created using same initial call to VirtualAlloc. If pages were e.g.
-  // commited incrementally, the returned size may not be accurate.
-  MEMORY_BASIC_INFORMATION info;
-  if (DN_UNLIKELY(VirtualQuery(page, &info, sizeof(info)) == 0)) {
-    DN_LOG_ERROR("Failed to query virtual memory");
-    DnSys_LogLastError();
-    return 0;
+  DWORD flags = MEM_COMMIT;
+  if (page == nullptr) {
+    flags |= MEM_RESERVE;
   }
 
-  return info.RegionSize;
+  page = VirtualAlloc(page, size, flags, PAGE_READWRITE);
+  if (DN_UNLIKELY(page == nullptr)) {
+    DN_LOG_ERROR("Failed to commit virtual memory");
+    DnSys_LogLastError();
+  }
+
+  return page;
 }
 
 void DnMemVirtual_Decommit(void* page, u64 size) {
   DN_ASSERT(page != nullptr);
-  DN_ASSERT(DnIsAligned(size, DnMem_SystemPageSize));
+  DN_ASSERT(DnIsAligned((u64)page, DnMemVirtual_GetPageGranularity()));
+  DN_ASSERT(DnIsAligned(size, DnMemVirtual_GetPageGranularity()));
 
   if (DN_UNLIKELY(VirtualFree(page, size, MEM_DECOMMIT) == 0)) {
     DN_LOG_ERROR("Failed to decommit virtual memory");
@@ -73,26 +95,96 @@ void DnMemVirtual_Decommit(void* page, u64 size) {
   }
 }
 
-void DnMemVirtual_Release(void* page) {
+void DnMemVirtual_Release(void* page, u64 size) {
   DN_ASSERT(page != nullptr);
+  DN_ASSERT(size != 0);
+  DN_UNUSED(size);
 
+  // Note: VirtualFree requires zero size when releasing whole reservation.
   if (DN_UNLIKELY(VirtualFree(page, 0, MEM_RELEASE) == 0)) {
     DN_LOG_ERROR("Failed to release virtual memory");
     DnSys_LogLastError();
   }
 }
 
-void* DnMemVirtual_Commit(void* page, u64 size) {
-  DWORD flags = MEM_COMMIT;
-  if (page == nullptr) {
-    flags |= MEM_RESERVE;
+#endif // DN_PLATFORM_WINDOWS
+
+// ==== VIRTUAL MEMORY LINUX ================================================ //
+
+#if DN_PLATFORM_LINUX
+
+static bool DnMemVirtualInternal_Init() {
+  DnSys_ClearLastError();
+
+  long pageSize = sysconf(_SC_PAGESIZE);
+  if (DN_UNLIKELY(pageSize <= 0)) {
+    DN_LOG_ERROR("Failed to query system memory page size");
+    DnSys_LogLastError();
+    return false;
   }
 
-  void* address = VirtualAlloc(page, size, flags, PAGE_READWRITE);
-  if (DN_UNLIKELY(address == nullptr)) {
+  g_dnMemVirtual_PageGranularity = (u64)pageSize;
+  g_dnMemVirtual_ReserveGranularity = g_dnMemVirtual_PageGranularity;
+
+  return true;
+}
+
+void* DnMemVirtual_Reserve(u64 size) {
+  DN_ASSERT(size != 0);
+  DN_ASSERT(DnIsAligned(size, DnMemVirtual_GetReserveGranularity()));
+
+  void* page = mmap(nullptr, size, PROT_NONE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+  if (DN_UNLIKELY(page == MAP_FAILED)) {
+    DN_LOG_ERROR("Failed to reserve virtual memory");
+    DnSys_LogLastError();
+    return nullptr;
+  }
+
+  return page;
+}
+
+void* DnMemVirtual_Commit(void* page, u64 size) {
+  DN_ASSERT(page == nullptr || DnIsAligned((u64)page, DnMemVirtual_GetPageGranularity()));
+  DN_ASSERT(size != 0 && DnIsAligned(size, DnMemVirtual_GetPageGranularity()));
+
+  if (page == nullptr) {
+    page = mmap(nullptr, size, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+  }
+  else {
+    if (mprotect(page, size, PROT_READ | PROT_WRITE) != 0) {
+      page = MAP_FAILED;
+    }
+  }
+
+  if (DN_UNLIKELY(page == MAP_FAILED)) {
     DN_LOG_ERROR("Failed to commit virtual memory");
     DnSys_LogLastError();
+    return nullptr;
   }
 
-  return address;
+  return page;
 }
+
+void DnMemVirtual_Decommit(void* page, u64 size) {
+  DN_ASSERT(page != nullptr);
+  DN_ASSERT(DnIsAligned((u64)page, DnMemVirtual_GetPageGranularity()));
+  DN_ASSERT(DnIsAligned(size, DnMemVirtual_GetPageGranularity()));
+
+  page = mmap(page, size, PROT_NONE, MAP_FIXED | MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+  if (DN_UNLIKELY(page == MAP_FAILED)) {
+    DN_LOG_ERROR("Failed to decommit virtual memory");
+    DnSys_LogLastError();
+  }
+}
+
+void DnMemVirtual_Release(void* page, u64 size) {
+  DN_ASSERT(page != nullptr);
+  DN_ASSERT(size != 0);
+
+  if (DN_UNLIKELY(munmap(page, size) != 0)) {
+    DN_LOG_ERROR("Failed to release virtual memory");
+    DnSys_LogLastError();
+  }
+}
+
+#endif // DN_PLATFORM_LINUX

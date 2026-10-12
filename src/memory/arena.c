@@ -35,7 +35,9 @@ typedef struct DnMemArena {
 // ==== MEMORY ARENA CHUNK ================================================== //
 
 static u64 DnMemArena_CalcMinChunkSize(u64 size, u64 alignment) {
-  return sizeof(DnMemArenaChunk) + sizeof(DnMemArenaAllocation) + alignment + size;
+  u64 minimumChunkSize = sizeof(DnMemArenaChunk) + sizeof(DnMemArenaAllocation) + alignment + size;
+  minimumChunkSize = DnAlignUp(minimumChunkSize, DnMemVirtual_GetReserveGranularity());
+  return minimumChunkSize;
 }
 
 static DnMemArenaChunk* DnMemArena_GetInitialChunk(DnMemArena* arena) {
@@ -44,6 +46,10 @@ static DnMemArenaChunk* DnMemArena_GetInitialChunk(DnMemArena* arena) {
 
 static u8* DnMemArena_GetChunkBeginPtr(DnMemArenaChunk* chunk) {
   return (u8*)chunk + sizeof(DnMemArenaChunk);
+}
+
+static u64 DnMemArena_GetChunkSize(DnMemArenaChunk* chunk) {
+  return (u64)(chunk->end - (u8*)chunk);
 }
 
 static void DnMemArena_InitChunk(DnMemArenaChunk* chunk, u64 chunkSize) {
@@ -55,7 +61,7 @@ static void DnMemArena_InitChunk(DnMemArenaChunk* chunk, u64 chunkSize) {
 }
 
 static DnMemArenaChunk* DnMemArena_CreateChunk(u64 chunkSize) {
-  DN_ASSERT(DnIsAligned(chunkSize, DnMem_ReservationGranularity));
+  DN_ASSERT(DnIsAligned(chunkSize, DnMemVirtual_GetReserveGranularity()));
   u8* chunkMemory = (u8*)DnMemVirtual_Commit(nullptr, chunkSize);
   DN_ASSERT_ALWAYS(chunkMemory);
 
@@ -119,6 +125,7 @@ static void* DnMemArena_Alloc(const DnMemAllocator* allocator, u64 size, u64 ali
     bool oversizedChonk = minimumChunkSize > arena->chunkSize || size > DnMem_LargeSizeThreshold;
 
     // Allocate new chunk address space.
+    // Oversized chonks are only rounded up to reserve size to not waste memory.
     u64 chunkSize = oversizedChonk ? minimumChunkSize : arena->chunkSize;
     chunk = DnMemArena_CreateChunk(chunkSize);
 
@@ -206,7 +213,7 @@ const DnMemAllocator* DnMemArena_GetAllocator(const DnMemArena* arena) {
 DnMemArena* DnMemArena_Create(u64 chunkSize) {
   DN_ASSERT(chunkSize > 0);
 
-  chunkSize = DnAlignUp(chunkSize, DnMem_ReservationGranularity);
+  chunkSize = DnAlignUp(chunkSize, DnMemVirtual_GetReserveGranularity());
   u8* memory = (u8*)DnMemVirtual_Commit(nullptr, chunkSize);
   DN_ASSERT_ALWAYS(memory);
 
@@ -240,18 +247,18 @@ void DnMemArena_Destroy(DnMemArena* arena) {
   chunk = chunk->next;
   while (chunk) {
     DnMemArenaChunk* next = chunk->next;
-    DnMemVirtual_Release(chunk);
+    DnMemVirtual_Release(chunk, DnMemArena_GetChunkSize(chunk));
     chunk = next;
   }
 
   DnMemArenaChunk* chonk = arena->chonks;
   while (chonk) {
     DnMemArenaChunk* next = chonk->next;
-    DnMemVirtual_Release(chonk);
+    DnMemVirtual_Release(chonk, DnMemArena_GetChunkSize(chonk));
     chonk = next;
   }
 
-  DnMemVirtual_Release(arena);
+  DnMemVirtual_Release(arena, arena->chunkSize);
 }
 
 // ==== MEMORY ARENA SCOPE ================================================== //
@@ -304,7 +311,7 @@ void DnMemArena_PopScope(DnMemArenaScope* scope) {
   while (chonk != opaque->chonk) {
     DN_ASSERT(chonk);
     DnMemArenaChunk* next = chonk->next;
-    DnMemVirtual_Release(chonk);
+    DnMemVirtual_Release(chonk, DnMemArena_GetChunkSize(chonk));
     chonk = next;
   }
 

@@ -43,18 +43,6 @@
 // of the largest primitive scalar type available on the platform.
 constexpr u64 DnMem_DefaultAlignment = alignof(max_align_t);
 
-// Granularity of system virtual memory address reservations in bytes. If you
-// reserve and manage large ranges of memory, there is no reason not to use this
-// granularity as the multiply of range size. For commits you should use system
-// page size instead to not waste available commit space (backed by physical
-// memory and disk), which is usually smaller than this value.
-constexpr u64 DnMem_ReservationGranularity = DnMem_FromKB(64);
-
-// Expected system memory page size in bytes that is used to align virtual
-// memory address reservations and commits. Determines the effective granularity
-// of memory page faults against physical memory.
-constexpr u64 DnMem_SystemPageSize = DnMem_FromKB(4);
-
 // Common threshold size for large allocations.
 constexpr u64 DnMem_LargeSizeThreshold = DnMem_FromKB(128);
 
@@ -84,37 +72,48 @@ void DnMem_Deinit();
 
 // ==== MEMORY VIRTUAL ====================================================== //
 
+// Returns the system memory page size in bytes that is used to align virtual
+// memory address commits. Determines the effective granularity of memory page
+// faults against physical memory.
+u64 DnMemVirtual_GetPageGranularity();
+
+// Returns the granularity of system virtual memory address reservations in
+// bytes. If you reserve and manage large ranges of memory, there is no reason
+// not to use this granularity as the multiple of range size. For commits you
+// should use system page size instead to not waste available commit space
+// (backed by physical memory and disk), since page size may be smaller than
+// this value.
+u64 DnMemVirtual_GetReserveGranularity();
+
 // Reserves virtual address space of the given size without committing. The size
-// is rounded up to a multiple of system page size. Returns the base address of
-// the reserved region, or null if the reservation failed. Reserved memory
-// cannot be accessed until it is committed via DnMemVirtual_Commit(). This
-// syscall function is expensive and should be called as rarely as possible.
+// is expected to align with the reserve size returned by
+// DnMemVirtual_GetReserveiGranularity(). Returns the base address of the
+// reserved region, or null if the reservation failed. Reserved memory cannot be
+// accessed until it is committed via DnMemVirtual_Commit().
 void* DnMemVirtual_Reserve(u64 size);
 
 // Commits previously reserved region, making the specified range usable. The
 // page address and size are expected to align with the system page size. Null
 // page address can be specified to automatically reserve address space using
-// single syscall. This syscall function is expensive and should be called as
-// rarely as possible.
+// single syscall. However, even though performing reserve/commit together will
+// still not cause physical memory to be immediatelly mapped until committed
+// memory is written into, it might still count towards system's commit limit
+// (notably on Windows). Returns the base address of the committed region, or
+// null if the commit failed.
 void* DnMemVirtual_Commit(void* page, u64 size);
 
 // Decommits previously committed region, releasing the backing memory (either
 // physical or on disk) while keeping the address space reserved. The page
 // address and size are expected to align with the system page size. The memory
-// region may be recommitted later via DnMemVirtual_Commit(). This syscall
-// function is expensive and should be called as rarely as possible.
+// region may be recommitted later via DnMemVirtual_Commit().
 void DnMemVirtual_Decommit(void* page, u64 size);
 
 // Releases an entire region of virtual address space that was previously
 // reserved, freeing both the reservation and any committed memory. The page
-// address must be the base address returned by the original reservation. This
-// syscall function is expensive and should be called as rarely as possible.
-void DnMemVirtual_Release(void* page);
-
-// Returns the size of the virtual memory region starting at the given page
-// address, or 0 if the page address is invalid. This syscall function is
-// expensive and should be called as rarely as possible.
-u64 DnMemVirtual_QuerySize(void* page);
+// address must be the base address returned by the original reservation and
+// the size must be the same value that was passed to DnMemVirtual_Reserve() or
+// DnMemVirtual_Commit() with null page address when the region was created.
+void DnMemVirtual_Release(void* page, u64 size);
 
 // ==== MEMORY ALLOCATION =================================================== //
 

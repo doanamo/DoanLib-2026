@@ -26,16 +26,16 @@ void DnTest_MemoryMacros() {
 }
 
 void DnTest_MemoryVirtual() {
-  void* reserved = DnMemVirtual_Reserve(DnMem_SystemPageSize + 1);
+  u64 size = DnMemVirtual_GetPageGranularity() * 2;
+  void* reserved = DnMemVirtual_Reserve(size);
   DN_ASSERT(reserved != nullptr);
 
-  u64 size = DnMemVirtual_QuerySize(reserved);
-  DN_ASSERT(size == DnMem_SystemPageSize * 2);
-
-  void* committed = DnMemVirtual_Commit(reserved, DnMem_SystemPageSize * 2);
+  void* committed = DnMemVirtual_Commit(reserved, size);
   DN_ASSERT(committed == reserved);
+  memset(committed, 0xAB, size);
 
-  DnMemVirtual_Release(reserved);
+  DnMemVirtual_Decommit(committed, size);
+  DnMemVirtual_Release(reserved, size);
 }
 
 void DnTest_MemoryAllocate(const DnMemAllocator* allocator) {
@@ -167,7 +167,7 @@ void DnTest_MemoryTemp() {
 }
 
 void DnTest_MemoryArena() {
-  DnMemArena* arena = DnMemArena_Create(DnMem_SystemPageSize);
+  DnMemArena* arena = DnMemArena_Create(DnMemVirtual_GetPageGranularity());
   DN_ASSERT(arena != nullptr);
 
   const DnMemAllocator* allocator = DnMemArena_GetAllocator(arena);
