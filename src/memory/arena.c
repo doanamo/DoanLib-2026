@@ -42,14 +42,14 @@ static DnMemArenaChunk* DnMemArena_GetInitialChunk(DnMemArena* arena) {
   return (DnMemArenaChunk*)((u8*)arena + sizeof(DnMemArena));
 }
 
-static u8* DnMemArena_GetChunkBeginPointer(DnMemArenaChunk* chunk) {
+static u8* DnMemArena_GetChunkBeginPtr(DnMemArenaChunk* chunk) {
   return (u8*)chunk + sizeof(DnMemArenaChunk);
 }
 
 static void DnMemArena_InitChunk(DnMemArenaChunk* chunk, u64 chunkSize) {
   *chunk = (DnMemArenaChunk) {
     .next = nullptr,
-    .free = DnMemArena_GetChunkBeginPointer(chunk),
+    .free = DnMemArena_GetChunkBeginPtr(chunk),
     .end = (u8*)chunk + chunkSize,
   };
 }
@@ -293,7 +293,7 @@ void DnMemArena_PopScope(DnMemArenaScope* scope) {
     DN_ASSERT(chunk);
     DN_ASSERT(chunk->next);
     chunk = chunk->next;
-    chunk->free = DnMemArena_GetChunkBeginPointer(chunk);
+    chunk->free = DnMemArena_GetChunkBeginPtr(chunk);
   }
 
   // Make previous chunk current and restore its free pointer.
