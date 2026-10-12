@@ -72,7 +72,6 @@ static DnMemArenaAllocation* DnMemArena_GetAllocationHeader(void* allocation) {
 
 static void* DnMemArena_Alloc(const DnMemAllocator* allocator, u64 size, u64 alignment) {
   DN_ASSERT(size > 0);
-  size = DnAlignUp(size, DnMem_DefaultAlignment);
   alignment = DnMax(alignment, DnMem_DefaultAlignment);
   DN_ASSERT(DnIsAligned(alignment, DnMem_DefaultAlignment));
 
@@ -93,7 +92,6 @@ static void* DnMemArena_Alloc(const DnMemAllocator* allocator, u64 size, u64 ali
   while (true) {
     // Align pointer and see if it fits within the current chunk.
     // Account for the allocation header placed before aligned address.
-    DN_ASSERT(DnIsAligned((u64)chunk->free, DnMem_DefaultAlignment));
     address = (u8*)DnAlignUp((u64)chunk->free + sizeof(DnMemArenaAllocation), alignment);
     if (address + size <= chunk->end)
       break;
@@ -156,6 +154,7 @@ static void* DnMemArena_Alloc(const DnMemAllocator* allocator, u64 size, u64 ali
   // Move free pointer within the chunk past allocated space.
   chunk->free = address + size;
 
+  DN_ASSERT(DnIsAligned((u64)address, alignment));
   return address;
 }
 
