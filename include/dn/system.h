@@ -8,6 +8,15 @@
   #include <windows.h>
 #endif
 
+// ==== SYSTEM ERROR ======================================================== //
+
+// Logs the last error reported by the operating system (GetLastError() on
+// Windows, errno on Linux). Does nothing if no error has been reported.
+void DnSys_LogLastError();
+
+// Clears the last error reported by the operating system.
+void DnSys_ClearLastError();
+
 // ==== SYSTEM WINDOW ======================================================= //
 
 // Opaque handle for system window.
@@ -60,8 +69,4 @@ i32 DnSysWindow_GetHeight(DnSysWindow* window);
 #if DN_PLATFORM_WINDOWS
   // Returns Win32 handle of the window.
   HWND DnSysWin32_GetHandle(DnSysWindow* window);
-
-  // Logs the last error from the Windows API if an error has occurred. Does not
-  // do anything if no error has occurred.
-  void DnSysWin32_LogLastError();
-#endif // DN_PLATFORM_WINDOWS
+#endif

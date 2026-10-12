@@ -49,8 +49,8 @@ bool DnSysWindowInternal_Create(DnSysWindow* window) {
 
   HINSTANCE instance = GetModuleHandle(nullptr);
   if (!instance) {
+    DnSys_LogLastError();
     DN_LOG_ERROR("Failed to retrieve Win32 instance");
-    DnSysWin32_LogLastError();
     goto error;
   }
 
@@ -67,8 +67,8 @@ bool DnSysWindowInternal_Create(DnSysWindow* window) {
 
   if (RegisterClassEx(&windowClass) == 0) {
     if (GetLastError() != ERROR_CLASS_ALREADY_EXISTS) {
+      DnSys_LogLastError();
       DN_LOG_ERROR("Failed to register Win32 window class");
-      DnSysWin32_LogLastError();
       goto error;
     }
   }
@@ -86,8 +86,8 @@ bool DnSysWindowInternal_Create(DnSysWindow* window) {
     nullptr, nullptr, instance, window);
 
   if (!window->handle) {
+    DnSys_LogLastError();
     DN_LOG_ERROR("Failed to create Win32 window");
-    DnSysWin32_LogLastError();
     goto error;
   }
 

@@ -3,13 +3,16 @@
 #if DN_PLATFORM_WINDOWS
   #include <winerror.h>
   #include <winnt.h>
+#elif DN_PLATFORM_LINUX
+  #include <errno.h>
+  #include <string.h>
 #endif
 
-// ==== WINDOWS SPECIFIC FUNCTIONS ========================================== //
+// ==== SYSTEM ERROR ======================================================== //
 
 #if DN_PLATFORM_WINDOWS
 
-void DnSysWin32_LogLastError() {
+void DnSys_LogLastError() {
   DWORD error = GetLastError();
   if (error == ERROR_SUCCESS) {
     return;
@@ -30,12 +33,32 @@ void DnSysWin32_LogLastError() {
       *lastCharacter = '\0';
     }
 
-    DN_LOG_ERROR("Win32 Error: 0x%08lX - %s", error, buffer);
+    DN_LOG_ERROR("System Error: 0x%08lX - %s", error, buffer);
     LocalFree(buffer);
   }
   else {
-    DN_LOG_ERROR("Win32 Error: 0x%08lX - Unknown.", error);
+    DN_LOG_ERROR("System Error: 0x%08lX - Unknown.", error);
   }
 }
 
+void DnSys_ClearLastError() {
+  SetLastError(ERROR_SUCCESS);
+}
+
 #endif // DN_PLATFORM_WINDOWS
+
+#if DN_PLATFORM_LINUX
+void DnSys_LogLastError() {
+  int error = errno;
+  if (error == 0) {
+    return;
+  }
+
+  DN_LOG_ERROR("System Error: %d - %s", error, strerror(error));
+}
+
+void DnSys_ClearLastError() {
+  errno = 0;
+}
+
+#endif // DN_PLATFORM_LINUX

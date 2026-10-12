@@ -41,7 +41,7 @@ void* DnMemVirtual_Reserve(u64 size) {
   void* address = VirtualAlloc(nullptr, size, MEM_RESERVE, PAGE_NOACCESS);
   if (DN_UNLIKELY(address == nullptr)) {
     DN_LOG_ERROR("Failed to reserve virtual memory");
-    DnSysWin32_LogLastError();
+    DnSys_LogLastError();
   }
 
   return address;
@@ -56,7 +56,7 @@ u64 DnMemVirtual_QuerySize(void* page) {
   MEMORY_BASIC_INFORMATION info;
   if (DN_UNLIKELY(VirtualQuery(page, &info, sizeof(info)) == 0)) {
     DN_LOG_ERROR("Failed to query virtual memory");
-    DnSysWin32_LogLastError();
+    DnSys_LogLastError();
     return 0;
   }
 
@@ -69,7 +69,7 @@ void DnMemVirtual_Decommit(void* page, u64 size) {
 
   if (DN_UNLIKELY(VirtualFree(page, size, MEM_DECOMMIT) == 0)) {
     DN_LOG_ERROR("Failed to decommit virtual memory");
-    DnSysWin32_LogLastError();
+    DnSys_LogLastError();
   }
 }
 
@@ -78,7 +78,7 @@ void DnMemVirtual_Release(void* page) {
 
   if (DN_UNLIKELY(VirtualFree(page, 0, MEM_RELEASE) == 0)) {
     DN_LOG_ERROR("Failed to release virtual memory");
-    DnSysWin32_LogLastError();
+    DnSys_LogLastError();
   }
 }
 
@@ -91,7 +91,7 @@ void* DnMemVirtual_Commit(void* page, u64 size) {
   void* address = VirtualAlloc(page, size, flags, PAGE_READWRITE);
   if (DN_UNLIKELY(address == nullptr)) {
     DN_LOG_ERROR("Failed to commit virtual memory");
-    DnSysWin32_LogLastError();
+    DnSys_LogLastError();
   }
 
   return address;
