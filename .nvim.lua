@@ -78,6 +78,11 @@ vim.keymap.set("n", "<Leader>pd", function()
   terminal({ "lldb", "--", target_path() })
 end, { desc = "CMake: Debug" })
 
+vim.keymap.set("n", "<Leader>pu", function()
+  terminal({ "cmake", "--workflow", "--preset", config .. "-tests" })
+  update_config_symlink()
+end, { desc = "CMake: Test" })
+
 vim.keymap.set("n", "<Leader>ps", function()
   vim.ui.select(configs, { prompt = "CMake Config:" },
     function(choice)
