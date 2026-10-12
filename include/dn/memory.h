@@ -167,7 +167,7 @@ typedef void* (DnMemAllocatorReallocFunc)(const DnMemAllocator* allocator, void*
 typedef void (DnMemAllocatorFreeFunc)(const DnMemAllocator* allocator, void* pointer);
 
 // Memory allocator interface which can be invoked through family of
-// DN_MEM_ALLOC/REALLOC/FREE() macros for ease of use.
+// DnMem_Alloc/Realloc/Free() macros for ease of use.
 typedef struct DnMemAllocator {
   DnMemAllocatorAllocFunc* alloc;
   DnMemAllocatorReallocFunc* realloc;
