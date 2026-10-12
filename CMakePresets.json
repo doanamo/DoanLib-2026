@@ -60,6 +60,33 @@
       "configurePreset": "release"
     }
   ],
+  "testPresets": [
+    {
+      "name": "default",
+      "hidden": true,
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "debug",
+      "displayName": "Debug",
+      "inherits": "default",
+      "configurePreset": "debug"
+    },
+    {
+      "name": "develop",
+      "displayName": "Develop",
+      "inherits": "default",
+      "configurePreset": "develop"
+    },
+    {
+      "name": "release",
+      "displayName": "Release",
+      "inherits": "default",
+      "configurePreset": "release"
+    }
+  ],
   "workflowPresets": [
     {
       "name": "debug",
@@ -96,6 +123,57 @@
         },
         {
           "type": "build",
+          "name": "release"
+        }
+      ]
+    },
+    {
+      "name": "debug-tests",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "debug"
+        },
+        {
+          "type": "build",
+          "name": "debug"
+        },
+        {
+          "type": "test",
+          "name": "debug"
+        }
+      ]
+    },
+    {
+      "name": "develop-tests",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "develop"
+        },
+        {
+          "type": "build",
+          "name": "develop"
+        },
+        {
+          "type": "test",
+          "name": "develop"
+        }
+      ]
+    },
+    {
+      "name": "release-tests",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "release"
+        },
+        {
+          "type": "build",
+          "name": "release"
+        },
+        {
+          "type": "test",
           "name": "release"
         }
       ]
