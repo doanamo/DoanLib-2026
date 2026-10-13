@@ -71,9 +71,18 @@ vim.keymap.set("n", "<Leader>pb", function()
   update_config_symlink()
 end, { desc = "CMake: Build" })
 
+vim.keymap.set("n", "<Leader>pB", function()
+  terminal("cmake --build --preset " .. config .. " --target " .. target .. " --clean-first")
+  update_config_symlink()
+end, { desc = "CMake: Rebuild" })
+
 vim.keymap.set("n", "<Leader>px", function()
   terminal("cmake --build --preset " .. config .. " --target clean")
 end, { desc = "CMake: Clean" })
+
+vim.keymap.set("n", "<Leader>pX", function()
+  terminal("for preset in " .. table.concat(configs, " ") .. "; do cmake --build --preset $preset --target clean; done")
+end, { desc = "CMake: Clean All" })
 
 vim.keymap.set("n", "<Leader>pD", function()
   build_and_run(target, vim.fn.shellescape(target_path()))
